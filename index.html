@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Férias Sem Tela | 30 dias de desafios para seu filho largar o celular</title>
+<meta name="description" content="30 missões prontas para imprimir: seu filho troca o celular por desafios divertidos nas férias, com coisas que você já tem em casa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* ===== LINKS DO CHECKOUT (troque pelos links da Cakto) ===== */
+  :root{
+    --navy:#1c2340; --navy2:#2a3460; --ink:#2b2f45; --muted:#626a85;
+    --cream:#fff8ec; --cream2:#fff1d6; --white:#fff;
+    --sun:#ffc23d; --sun2:#ffd873; --coral:#ff6a48; --coral2:#ff8a6d;
+    --mint:#2fc59b; --sky:#4aa8ff; --grape:#8f6bff;
+    --r:22px; --shadow:0 14px 40px -18px rgba(28,35,64,.35);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Nunito",system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased;padding-bottom:84px}
+  h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.12;color:var(--navy);letter-spacing:-.01em}
+  a{color:inherit}
+  .wrap{width:min(1080px,100% - 40px);margin:0 auto}
+  section{padding:72px 0}
+  .tag{display:inline-block;font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--coral);margin-bottom:10px}
+  .sec-title{font-size:clamp(28px,4.4vw,44px);margin-bottom:14px}
+  .sec-sub{color:var(--muted);font-size:18px;max-width:640px}
+  .center{text-align:center}.center .sec-sub{margin:0 auto}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--coral);color:#fff;text-decoration:none;font-weight:800;font-size:18px;padding:18px 30px;border-radius:999px;box-shadow:0 10px 0 -2px #d94a2b,0 18px 30px -12px rgba(255,106,72,.7);transition:transform .15s,box-shadow .15s;text-align:center}
+  .btn:hover{transform:translateY(2px);box-shadow:0 8px 0 -2px #d94a2b,0 14px 24px -12px rgba(255,106,72,.7)}
+  .btn:active{transform:translateY(6px);box-shadow:0 4px 0 -2px #d94a2b}
+  .btn.full{width:100%}
+  .btn.alt{background:var(--navy);box-shadow:0 10px 0 -2px #0d1226}
+  .small-note{font-size:14px;color:var(--muted);margin-top:14px}
+
+  /* topo */
+  .topbar{background:var(--navy);color:#fff;text-align:center;font-size:14px;font-weight:700;padding:10px 14px}
+  .topbar b{color:var(--sun)}
+
+  /* hero */
+  .hero{background:radial-gradient(1200px 500px at 85% -10%,#ffe3a1 0,transparent 60%),radial-gradient(900px 500px at -10% 110%,#ffd6c9 0,transparent 55%),var(--cream);padding:56px 0 72px;overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+  .badge{display:inline-flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--navy);border-radius:999px;padding:6px 14px;font-weight:800;font-size:14px;color:var(--navy);margin-bottom:18px}
+  .hero h1{font-size:clamp(34px,5.6vw,58px);margin-bottom:18px}
+  .hero h1 .hl{background:linear-gradient(transparent 58%,var(--sun2) 58%);padding:0 4px}
+  .hero p.lead{font-size:19px;color:var(--muted);margin-bottom:26px;max-width:560px}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .chip{background:#fff;border-radius:12px;padding:8px 12px;font-size:14px;font-weight:700;box-shadow:0 4px 14px -8px rgba(28,35,64,.4)}
+
+  /* calendário (visual do hero) */
+  .cal{background:#fff;border-radius:28px;padding:22px;box-shadow:var(--shadow);border:3px solid var(--navy);transform:rotate(2deg);position:relative}
+  .cal::before{content:"";position:absolute;top:-14px;left:50%;width:70px;height:26px;background:rgba(255,194,61,.85);transform:translateX(-50%) rotate(-3deg);border-radius:4px}
+  .cal h3{font-size:22px;text-align:center;margin-bottom:4px}
+  .cal .cal-sub{text-align:center;font-size:13px;color:var(--muted);margin-bottom:14px;font-weight:700}
+  .days{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
+  .day{aspect-ratio:1;border-radius:10px;background:var(--cream);display:grid;place-items:center;font-weight:800;font-size:13px;color:var(--muted);position:relative}
+  .day.done{background:var(--mint);color:#fff}
+  .day.done::after{content:"★";position:absolute;font-size:10px;top:2px;right:4px;color:var(--sun)}
+  .day.today{background:var(--coral);color:#fff;box-shadow:0 0 0 3px var(--sun2)}
+  .day.last{background:var(--sun);color:var(--navy)}
+  .cal .legend{display:flex;justify-content:center;gap:14px;margin-top:14px;font-size:12px;font-weight:700;color:var(--muted)}
+  .cal .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+  .sticker{position:absolute;background:#fff;border:3px solid var(--navy);border-radius:999px;font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;color:var(--navy);padding:6px 14px;font-size:15px;box-shadow:var(--shadow)}
+  .sticker.s1{bottom:-18px;left:-16px;transform:rotate(-8deg);background:var(--sun)}
+  .sticker.s2{top:30%;right:-22px;transform:rotate(9deg)}
+
+  /* dor */
+  .pain{background:#fff}
+  .pain-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:34px}
+  .pain-item{display:flex;gap:14px;align-items:flex-start;background:var(--cream);border-radius:18px;padding:18px 20px;font-weight:600}
+  .pain-item .x{flex:none;width:30px;height:30px;border-radius:50%;background:#ffe1d8;color:var(--coral);display:grid;place-items:center;font-weight:800}
+  .pain-close{margin-top:30px;text-align:center;font-size:20px;font-weight:700;color:var(--navy)}
+
+  /* alternativa */
+  .alt-box{background:var(--navy);color:#fff;border-radius:32px;padding:56px 40px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+  .alt-box h2{color:#fff}
+  .alt-box p{color:#cfd5ee;font-size:18px}
+  .timeline{display:flex;flex-direction:column;gap:12px}
+  .tl{display:flex;gap:14px;align-items:center;background:var(--navy2);border-radius:16px;padding:14px 16px}
+  .tl b{font-family:"Baloo 2",system-ui,sans-serif;color:var(--sun);font-size:18px;min-width:62px}
+
+  /* passos */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+  .step{background:#fff;border-radius:var(--r);padding:28px 24px;box-shadow:var(--shadow);position:relative}
+  .step .n{width:48px;height:48px;border-radius:14px;background:var(--sun);display:grid;place-items:center;font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:24px;color:var(--navy);margin-bottom:14px}
+  .step h3{font-size:22px;margin-bottom:6px}
+  .step p{color:var(--muted)}
+
+  /* tipos de missão */
+  .types{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:36px}
+  .type{border-radius:var(--r);padding:24px 18px;color:#fff;min-height:190px;display:flex;flex-direction:column;gap:8px}
+  .type .em{font-size:34px}
+  .type h3{color:#fff;font-size:20px}
+  .type p{font-size:15px;opacity:.95}
+  .t1{background:var(--coral)}.t2{background:var(--sky)}.t3{background:var(--grape)}.t4{background:var(--mint)}.t5{background:var(--navy)}
+
+  /* prévia da missão */
+  .preview{background:var(--cream2)}
+  .pv-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:center}
+  .mission{background:#fff;border-radius:26px;border:3px solid var(--navy);padding:26px;box-shadow:var(--shadow);transform:rotate(-1.5deg)}
+  .mission .mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+  .mission .mn{background:var(--coral);color:#fff;font-weight:800;border-radius:999px;padding:4px 12px;font-size:13px}
+  .mission .mt{font-size:13px;font-weight:800;color:var(--muted)}
+  .mission h3{font-size:26px;margin-bottom:12px}
+  .lv{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+  .lv div{background:var(--cream);border-radius:12px;padding:10px 12px;font-size:14px}
+  .lv b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--coral)}
+  .mission ul{list-style:none;display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+  .mission li{font-size:15px;padding-left:26px;position:relative}
+  .mission li::before{content:attr(data-n);position:absolute;left:0;top:1px;width:19px;height:19px;border-radius:50%;background:var(--navy);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center}
+  .reward{background:var(--sun);border-radius:14px;padding:12px 14px;font-weight:800;color:var(--navy);font-size:15px}
+  .pv-list{display:flex;flex-direction:column;gap:14px;margin-top:22px}
+  .pv-list div{display:flex;gap:12px;align-items:flex-start;font-weight:600}
+  .pv-list span{flex:none;width:28px;height:28px;border-radius:50%;background:var(--mint);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+
+  /* semanas */
+  .weeks{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:36px}
+  .week{background:#fff;border-radius:var(--r);padding:22px;box-shadow:var(--shadow);border-top:8px solid var(--sun)}
+  .week:nth-child(2){border-top-color:var(--sky)}.week:nth-child(3){border-top-color:var(--grape)}.week:nth-child(4){border-top-color:var(--mint)}
+  .week small{font-weight:800;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;font-size:12px}
+  .week h3{font-size:21px;margin:4px 0 6px}
+  .week p{color:var(--muted);font-size:15px}
+
+  /* bônus */
+  .bonus{background:var(--navy);color:#fff}
+  .bonus .sec-title{color:#fff}.bonus .sec-sub{color:#cfd5ee}
+  .bgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:36px}
+  .bcard{background:var(--navy2);border-radius:var(--r);padding:24px 20px;position:relative;border:2px dashed rgba(255,194,61,.5)}
+  .bcard .bn{font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;color:var(--sun);font-size:14px;letter-spacing:.1em}
+  .bcard h3{color:#fff;font-size:20px;margin:6px 0}
+  .bcard p{color:#cfd5ee;font-size:15px}
+  .bcard .val{margin-top:12px;font-weight:800;font-size:14px}
+  .bcard .val s{color:#9aa3c7;margin-right:6px}
+  .bcard .val span{color:var(--mint)}
+  .btotal{margin-top:26px;text-align:center;font-size:18px;font-weight:700}
+  .btotal b{color:var(--sun)}
+
+  /* para quem */
+  .who{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:34px}
+  .who-box{background:#fff;border-radius:var(--r);padding:28px;box-shadow:var(--shadow)}
+  .who-box h3{font-size:22px;margin-bottom:12px}
+  .who-box ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+  .who-box li{padding-left:30px;position:relative;font-weight:600}
+  .who-box li::before{position:absolute;left:0;top:0;font-weight:800}
+  .yes li::before{content:"✓";color:var(--mint)}
+  .no li::before{content:"✕";color:var(--coral)}
+
+  /* preços */
+  .pricing{background:var(--cream2)}
+  .plans{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;margin-top:38px;align-items:start}
+  .plan{background:#fff;border-radius:28px;padding:32px 28px;box-shadow:var(--shadow);position:relative}
+  .plan.best{border:4px solid var(--coral)}
+  .plan .ribbon{position:absolute;top:-16px;left:50%;transform:translateX(-50%);background:var(--coral);color:#fff;font-weight:800;font-size:13px;letter-spacing:.08em;padding:6px 16px;border-radius:999px;white-space:nowrap}
+  .plan h3{font-size:28px}
+  .plan .pdesc{color:var(--muted);margin-bottom:18px}
+  .plan ul{list-style:none;display:flex;flex-direction:column;gap:9px;margin-bottom:22px}
+  .plan li{padding-left:28px;position:relative;font-weight:600;font-size:16px}
+  .plan li::before{content:"✓";position:absolute;left:0;color:var(--mint);font-weight:800}
+  .plan li.off{color:#a7acbf;text-decoration:line-through}
+  .plan li.off::before{content:"✕";color:#c9cddb}
+  .price{margin-bottom:18px}
+  .price s{color:var(--muted);font-weight:700}
+  .price .big{font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:58px;color:var(--navy);line-height:1}
+  .price .big small{font-size:26px}
+  .price .once{font-size:14px;font-weight:700;color:var(--muted)}
+  .plan.basic .price .big{font-size:44px}
+
+  /* garantia */
+  .guar{display:flex;gap:30px;align-items:center;background:#fff;border-radius:32px;padding:36px;box-shadow:var(--shadow);max-width:880px;margin:0 auto}
+  .seal{flex:none;width:130px;height:130px;border-radius:50%;background:var(--sun);border:5px dashed var(--navy);display:grid;place-items:center;text-align:center;font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;color:var(--navy);line-height:1}
+  .seal b{font-size:48px;display:block}
+  .guar h3{font-size:26px;margin-bottom:8px}
+  .guar p{color:var(--muted)}
+
+  /* faq */
+  .faq{max-width:780px;margin:34px auto 0;display:flex;flex-direction:column;gap:12px}
+  details{background:#fff;border-radius:18px;padding:18px 22px;box-shadow:0 6px 18px -12px rgba(28,35,64,.4)}
+  summary{cursor:pointer;font-weight:800;color:var(--navy);list-style:none;display:flex;justify-content:space-between;gap:14px;font-size:17px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-size:24px;line-height:1;color:var(--coral);transition:transform .2s}
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{margin-top:10px;color:var(--muted)}
+
+  /* cta final */
+  .final{background:radial-gradient(800px 400px at 50% 0,#ffe3a1 0,transparent 70%),var(--cream);text-align:center}
+  .final h2{font-size:clamp(30px,5vw,48px);max-width:760px;margin:0 auto 14px}
+  .final p{color:var(--muted);font-size:19px;max-width:620px;margin:0 auto 26px}
+  .final .fp{font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:44px;color:var(--navy);margin-bottom:18px}
+
+  footer{background:var(--navy);color:#9aa3c7;text-align:center;padding:30px 20px;font-size:14px}
+  footer a{color:#cfd5ee;margin:0 8px}
+
+  /* barra fixa no celular */
+  .sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,248,236,.96);backdrop-filter:blur(8px);border-top:1px solid #f0e2c4;padding:10px 14px;display:flex;align-items:center;gap:12px;justify-content:center}
+  .sticky .sp{font-weight:800;color:var(--navy);line-height:1.1;font-size:14px}
+  .sticky .sp b{font-family:"Baloo 2",system-ui,sans-serif;font-size:22px;display:block}
+  .sticky .btn{padding:13px 22px;font-size:16px;box-shadow:0 6px 0 -2px #d94a2b}
+
+  @media(max-width:900px){
+    .hero-grid,.pv-grid,.alt-box,.plans{grid-template-columns:1fr}
+    .types{grid-template-columns:repeat(2,1fr)}
+    .types .type:last-child{grid-column:span 2}
+    .weeks,.bgrid{grid-template-columns:repeat(2,1fr)}
+    .steps{grid-template-columns:1fr}
+    .cal{max-width:420px;margin:10px auto 0}
+    .alt-box{padding:40px 24px}
+  }
+  @media(max-width:620px){
+    body{font-size:16px}
+    section{padding:56px 0}
+    .pain-grid,.who{grid-template-columns:1fr}
+    .weeks,.bgrid{grid-template-columns:1fr}
+    .guar{flex-direction:column;text-align:center;padding:28px 22px}
+    .sticker.s2{right:-6px}
+    .btn{width:100%}
+    .sticky .btn{width:auto}
+  }
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="topbar">🌞 <b>Especial de Férias</b> · Acesso imediato por e-mail · 100% digital · Garantia de 7 dias</div>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="badge">🏆 Desafio de 30 dias · 4 a 10 anos</span>
+      <h1>Troque o celular por <span class="hl">30 dias de missões</span> que seu filho vai querer cumprir</h1>
+      <p class="lead">Uma missão nova por dia, pronta para imprimir, com coisas que você já tem em casa. Ele desenha, constrói, experimenta e brinca — e no fim das férias ganha o certificado de Campeão. Você não precisa inventar nada.</p>
+      <a class="btn" href="#planos">QUERO O FÉRIAS SEM TELA →</a>
+      <div class="chips">
+        <span class="chip">📩 Chega na hora no e-mail</span>
+        <span class="chip">🖨️ É só imprimir</span>
+        <span class="chip">🧒 Níveis por idade</span>
+        <span class="chip">🛡️ Garantia de 7 dias</span>
+      </div>
+    </div>
+    <div class="cal" aria-label="Exemplo do calendário de missões">
+      <h3>Minhas Férias Sem Tela</h3>
+      <div class="cal-sub">Cole uma estrela a cada missão cumprida ⭐</div>
+      <div class="days">
+        <div class="day done">1</div><div class="day done">2</div><div class="day done">3</div><div class="day done">4</div><div class="day done">5</div><div class="day done">6</div>
+        <div class="day done">7</div><div class="day done">8</div><div class="day today">9</div><div class="day">10</div><div class="day">11</div><div class="day">12</div>
+        <div class="day">13</div><div class="day">14</div><div class="day">15</div><div class="day">16</div><div class="day">17</div><div class="day">18</div>
+        <div class="day">19</div><div class="day">20</div><div class="day">21</div><div class="day">22</div><div class="day">23</div><div class="day">24</div>
+        <div class="day">25</div><div class="day">26</div><div class="day">27</div><div class="day">28</div><div class="day">29</div><div class="day last">🏆</div>
+      </div>
+      <div class="legend"><span><i style="background:var(--mint)"></i>Cumprida</span><span><i style="background:var(--coral)"></i>Hoje</span><span><i style="background:var(--sun)"></i>Certificado</span></div>
+      <span class="sticker s1">Dia 9! 🔥</span>
+      <span class="sticker s2">Sem tela ✌️</span>
+    </div>
+  </div>
+</header>
+
+<!-- DOR -->
+<section class="pain">
+  <div class="wrap">
+    <div class="center">
+      <span class="tag">Essa cena parece familiar?</span>
+      <h2 class="sec-title">As férias mal começaram e o celular já virou o melhor amigo dele</h2>
+    </div>
+    <div class="pain-grid">
+      <div class="pain-item"><span class="x">✕</span>Ele acorda e a primeira coisa que pede é o celular.</div>
+      <div class="pain-item"><span class="x">✕</span>Você tenta propor uma brincadeira, mas em 10 minutos ele volta para a tela.</div>
+      <div class="pain-item"><span class="x">✕</span>Tirar o celular vira choro, birra e briga.</div>
+      <div class="pain-item"><span class="x">✕</span>Você precisa trabalhar ou cuidar da casa e não tem tempo de inventar atividade.</div>
+      <div class="pain-item"><span class="x">✕</span>Bate a culpa de dar o tablet só para ter um pouco de paz.</div>
+      <div class="pain-item"><span class="x">✕</span>"Mãe, tô sem nada pra fazer…" — dez vezes por dia.</div>
+    </div>
+    <p class="pain-close">O problema não é o seu filho. É que a tela é mais fácil do que qualquer outra coisa que ele tenha à mão.</p>
+  </div>
+</section>
+
+<!-- ALTERNATIVA -->
+<section>
+  <div class="wrap">
+    <div class="alt-box">
+      <div>
+        <span class="tag" style="color:var(--sun)">A alternativa</span>
+        <h2 class="sec-title">E se a missão do dia fosse mais legal que o celular?</h2>
+        <p>O Férias Sem Tela transforma as férias em um jogo: todo dia tem um desafio novo, uma estrela para colar no calendário e uma recompensa no final. Criança adora cumprir missão — e quer ver o calendário completo.</p>
+      </div>
+      <div class="timeline">
+        <div class="tl"><b>Manhã</b>Ele abre o envelope e descobre a missão do dia.</div>
+        <div class="tl"><b>Tarde</b>Mão na massa: desenhar, construir, experimentar ou brincar.</div>
+        <div class="tl"><b>Noite</b>Cola a estrela no calendário e mostra o que fez. Orgulho total.</div>
+        <div class="tl"><b>Dia 30</b>Certificado de Campeão das Férias. 🏆</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section style="padding-top:20px">
+  <div class="wrap center">
+    <span class="tag">Como funciona</span>
+    <h2 class="sec-title">Simples para você. Divertido para ele.</h2>
+    <p class="sec-sub">Você recebe tudo pronto em PDF. Leva 2 minutos para preparar a missão do dia.</p>
+    <div class="steps" style="text-align:left">
+      <div class="step"><div class="n">1</div><h3>Imprima o calendário</h3><p>Cole na geladeira. É ali que ele vai acompanhar o progresso das férias.</p></div>
+      <div class="step"><div class="n">2</div><h3>Entregue a missão do dia</h3><p>Cada missão diz os materiais (de casa), o tempo e o passo a passo, no nível certo para a idade.</p></div>
+      <div class="step"><div class="n">3</div><h3>Comemore a conquista</h3><p>Missão cumprida = estrela no calendário. No dia 30, certificado de Campeão.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- O QUE VEM -->
+<section style="padding-top:20px">
+  <div class="wrap center">
+    <span class="tag">O que vem dentro</span>
+    <h2 class="sec-title">30 missões em 5 tipos de desafio</h2>
+    <p class="sec-sub">As missões se alternam para ele nunca enjoar. Cada uma tem dois níveis: 4 a 6 anos e 7 a 10 anos — serve até para irmãos de idades diferentes.</p>
+    <div class="types" style="text-align:left">
+      <div class="type t1"><span class="em">🎨</span><h3>Desenhar e criar</h3><p>Desenho guiado, história em quadrinhos, arte com folhas e tampinhas.</p></div>
+      <div class="type t2"><span class="em">🔧</span><h3>Construir</h3><p>Carrinho, robô e castelo com caixa, rolo de papel e sucata.</p></div>
+      <div class="type t3"><span class="em">🧪</span><h3>Experimentar</h3><p>Experimentos simples com coisas da cozinha que parecem mágica.</p></div>
+      <div class="type t4"><span class="em">🏃</span><h3>Movimento</h3><p>Caça ao tesouro, circuito na sala, brincadeiras para gastar energia.</p></div>
+      <div class="type t5"><span class="em">👨‍👩‍👧</span><h3>Em família</h3><p>Missões rápidas para fazer junto com você, os irmãos ou os avós.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRÉVIA -->
+<section class="preview">
+  <div class="wrap pv-grid">
+    <div class="mission" aria-label="Exemplo de uma missão">
+      <div class="mh"><span class="mn">MISSÃO 07</span><span class="mt">⏱ 30 min · 🔧 Construir</span></div>
+      <h3>O carrinho que anda sozinho</h3>
+      <div class="lv">
+        <div><b>4 a 6 anos</b>Montar o carrinho e decorar com um adulto.</div>
+        <div><b>7 a 10 anos</b>Fazer ele andar com um balão de ar.</div>
+      </div>
+      <ul>
+        <li data-n="1">Separe 1 rolo de papel, 4 tampinhas e 2 palitos.</li>
+        <li data-n="2">Fure o rolo e encaixe os palitos como eixos.</li>
+        <li data-n="3">Prenda as tampinhas: são as rodas!</li>
+        <li data-n="4">Desafio extra: quem chega mais longe?</li>
+      </ul>
+      <div class="reward">⭐ Missão cumprida? Cole a estrela do dia 7!</div>
+    </div>
+    <div>
+      <span class="tag">Veja por dentro</span>
+      <h2 class="sec-title">Cada missão já vem pronta para entregar</h2>
+      <p class="sec-sub">Nada de procurar ideia na internet ou comprar material caro. Você imprime e entrega.</p>
+      <div class="pv-list">
+        <div><span>✓</span>Materiais simples que você já tem em casa</div>
+        <div><span>✓</span>Passo a passo que a criança consegue seguir</div>
+        <div><span>✓</span>Dois níveis de dificuldade por idade</div>
+        <div><span>✓</span>Desafio extra para quem quer mais</div>
+        <div><span>✓</span>Tempo de cada missão: de 15 a 40 minutos</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JORNADA -->
+<section>
+  <div class="wrap center">
+    <span class="tag">A jornada</span>
+    <h2 class="sec-title">4 semanas, 4 fases da missão</h2>
+    <div class="weeks" style="text-align:left">
+      <div class="week"><small>Semana 1</small><h3>Explorador</h3><p>Missões curtas e fáceis para criar o hábito e pegar o gosto.</p></div>
+      <div class="week"><small>Semana 2</small><h3>Inventor</h3><p>Construções e experimentos que fazem ele querer mostrar para todo mundo.</p></div>
+      <div class="week"><small>Semana 3</small><h3>Artista</h3><p>Desenho, criação e imaginação. Ele vai pedir papel em vez de celular.</p></div>
+      <div class="week"><small>Semana 4</small><h3>Campeão</h3><p>Os grandes desafios finais e o certificado de Campeão das Férias.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- BÔNUS -->
+<section class="bonus">
+  <div class="wrap center">
+    <span class="tag" style="color:var(--sun)">Exclusivo do Plano Completo</span>
+    <h2 class="sec-title">E você ainda leva 4 bônus</h2>
+    <p class="sec-sub">Para as férias renderem até o último dia.</p>
+    <div class="bgrid" style="text-align:left">
+      <div class="bcard"><div class="bn">BÔNUS 1</div><h3>50 Desenhos Passo a Passo</h3><p>Bichos, dinossauros, carros e muito mais, em poucos traços.</p><div class="val"><s>R$ 27</s><span>GRÁTIS</span></div></div>
+      <div class="bcard"><div class="bn">BÔNUS 2</div><h3>Kit Dia de Chuva</h3><p>20 brincadeiras para fazer dentro de casa quando não dá para sair.</p><div class="val"><s>R$ 19</s><span>GRÁTIS</span></div></div>
+      <div class="bcard"><div class="bn">BÔNUS 3</div><h3>Pacto da Tela</h3><p>Um acordo de uso do celular para a família assinar junto. Fim da briga.</p><div class="val"><s>R$ 17</s><span>GRÁTIS</span></div></div>
+      <div class="bcard"><div class="bn">BÔNUS 4</div><h3>Missões com os Avós</h3><p>Desafios especiais para os avós participarem, até sentados.</p><div class="val"><s>R$ 17</s><span>GRÁTIS</span></div></div>
+    </div>
+    <p class="btotal">Valor total dos bônus: <b>R$ 80</b> — hoje sai de graça no Plano Completo.</p>
+  </div>
+</section>
+
+<!-- PARA QUEM -->
+<section>
+  <div class="wrap center">
+    <span class="tag">Para quem é</span>
+    <h2 class="sec-title">É para você se…</h2>
+    <div class="who" style="text-align:left">
+      <div class="who-box yes"><h3>✅ Serve para você</h3><ul>
+        <li>Seu filho tem entre 4 e 10 anos</li>
+        <li>Ele passa tempo demais no celular, tablet ou TV</li>
+        <li>Você quer férias mais leves, sem briga pela tela</li>
+        <li>Você não tem tempo de inventar atividade todo dia</li>
+      </ul></div>
+      <div class="who-box no"><h3>❌ Não é para você</h3><ul>
+        <li>Você procura um brinquedo físico que chega em casa</li>
+        <li>Você não pode imprimir nem abrir o PDF no celular</li>
+        <li>Você espera que a criança nunca mais use tela (o objetivo é equilíbrio)</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- PREÇOS -->
+<section class="pricing" id="planos">
+  <div class="wrap center">
+    <span class="tag">🌞 Condição especial de férias</span>
+    <h2 class="sec-title">Escolha seu plano</h2>
+    <div class="plans" style="text-align:left">
+      <div class="plan best">
+        <span class="ribbon">⭐ MAIS ESCOLHIDO</span>
+        <h3>Plano Completo</h3>
+        <p class="pdesc">As 30 missões + todos os bônus</p>
+        <ul>
+          <li>30 missões em 2 níveis de idade</li>
+          <li>Calendário para a geladeira</li>
+          <li>Adesivos de conquista para imprimir</li>
+          <li>Certificado de Campeão das Férias</li>
+          <li>Bônus 1: 50 Desenhos Passo a Passo</li>
+          <li>Bônus 2: Kit Dia de Chuva</li>
+          <li>Bônus 3: Pacto da Tela</li>
+          <li>Bônus 4: Missões com os Avós</li>
+        </ul>
+        <div class="price"><s>De R$ 97</s><div class="big"><small>R$</small>27</div><div class="once">Pagamento único · acesso vitalício</div></div>
+        <!-- TROQUE PELO LINK DO CHECKOUT DA CAKTO (PLANO COMPLETO) -->
+        <a class="btn full" href="#CHECKOUT-COMPLETO">QUERO O PLANO COMPLETO →</a>
+        <p class="small-note center">🔒 Pagamento seguro · Garantia de 7 dias</p>
+      </div>
+      <div class="plan basic">
+        <h3>Plano Básico</h3>
+        <p class="pdesc">Só as 30 missões</p>
+        <ul>
+          <li>30 missões em 2 níveis de idade</li>
+          <li class="off">Calendário e adesivos</li>
+          <li class="off">Certificado de Campeão</li>
+          <li class="off">4 bônus exclusivos</li>
+        </ul>
+        <div class="price"><s>De R$ 47</s><div class="big"><small>R$</small>12,90</div><div class="once">Pagamento único</div></div>
+        <!-- TROQUE PELO LINK DO CHECKOUT DA CAKTO (PLANO BÁSICO) -->
+        <a class="btn full alt" href="#CHECKOUT-BASICO">QUERO O PLANO BÁSICO</a>
+        <p class="small-note center">🔒 Pagamento seguro · Garantia de 7 dias</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GARANTIA -->
+<section>
+  <div class="wrap">
+    <div class="guar">
+      <div class="seal"><div><b>7</b>DIAS</div></div>
+      <div>
+        <h3>Teste sem risco por 7 dias</h3>
+        <p>Imprima, faça as primeiras missões com seu filho e veja a reação dele. Se em 7 dias você achar que não valeu a pena, é só pedir o reembolso e devolvemos 100% do valor.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section style="padding-top:10px">
+  <div class="wrap center">
+    <span class="tag">Dúvidas</span>
+    <h2 class="sec-title">Perguntas frequentes</h2>
+    <div class="faq" style="text-align:left">
+      <details><summary>Como eu recebo o material?</summary><p>Logo após a confirmação do pagamento, você recebe o acesso no seu e-mail. É tudo em PDF: dá para imprimir ou abrir no celular, tablet ou computador.</p></details>
+      <details><summary>Para qual idade é indicado?</summary><p>Para crianças de 4 a 10 anos. Cada missão tem dois níveis: um para 4 a 6 anos e outro para 7 a 10 anos.</p></details>
+      <details><summary>Preciso comprar materiais?</summary><p>Não. As missões usam coisas que você já tem em casa: papel, caixa de papelão, rolo de papel, tampinhas, lápis de cor e itens da cozinha.</p></details>
+      <details><summary>Preciso imprimir tudo?</summary><p>Não. Você pode imprimir só o calendário e as missões do dia, ou ler a missão direto no celular. Os adesivos e o certificado ficam mais legais impressos.</p></details>
+      <details><summary>Vou ter que ficar o tempo todo junto?</summary><p>Não. Muitas missões a criança faz sozinha. Algumas são para fazer em família, e cada uma indica quando é bom ter um adulto por perto.</p></details>
+      <details><summary>Qual a diferença entre o Básico e o Completo?</summary><p>O Básico tem só as 30 missões. O Completo tem as missões, o calendário, os adesivos, o certificado e os 4 bônus.</p></details>
+      <details><summary>Tem mensalidade?</summary><p>Não. O pagamento é único e o acesso é para sempre. Dá para repetir o desafio nas próximas férias.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="final">
+  <div class="wrap">
+    <h2>As férias vão passar de qualquer jeito. A diferença é como ele vai lembrar delas.</h2>
+    <p>Comece hoje o Férias Sem Tela e transforme os próximos 30 dias em conquistas, criações e risadas — longe da tela.</p>
+    <div class="fp">R$ 27</div>
+    <a class="btn" href="#planos">QUERO COMEÇAR A MISSÃO HOJE →</a>
+    <p class="small-note">Acesso imediato · Pagamento único · Garantia de 7 dias</p>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Férias Sem Tela. Todos os direitos reservados.</p>
+  <p style="margin-top:8px"><a href="#">Termos de uso</a>·<a href="#">Política de privacidade</a>·<a href="#">Contato</a></p>
+</footer>
+
+<div class="sticky">
+  <div class="sp">Plano Completo<b>R$ 27</b></div>
+  <a class="btn" href="#planos">QUERO AGORA</a>
+</div>
+
+</body>
+</html>
