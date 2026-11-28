@@ -287,6 +287,18 @@
   .mk-seal b{font-size:1.9cqw}
   .mk-cert{position:absolute;right:3%;bottom:6%;background:#fff;color:var(--navy);font-size:1.8cqw;font-weight:800;padding:1cqw 1.6cqw;border-radius:99px;transform:rotate(4deg);box-shadow:0 1cqw 2cqw rgba(0,0,0,.35)}
 
+
+  /* lista de categorias abaixo do mockup */
+  .cats{max-width:860px;margin:22px auto 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;text-align:left}
+  .ci{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid #f1e3c8;border-radius:16px;padding:10px 12px;box-shadow:0 10px 22px -16px rgba(28,35,64,.5)}
+  .ci-th{flex:none;width:64px;height:48px;border-radius:10px;overflow:hidden;background:var(--navy);display:grid;place-items:center}
+  .ci-th img{width:100%;height:100%;object-fit:cover;display:block}
+  .ci-em{font-size:26px}
+  .ci small{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;color:#e2502c}
+  .ci b{display:block;font-size:15px;line-height:1.25;color:var(--navy)}
+  @media(max-width:760px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:430px){.cats{grid-template-columns:1fr}}
+
   /* ===== destaques (botão verde, selos, títulos de seção) ===== */
   .btn{background:linear-gradient(180deg,#2ad06b 0%,#16a34a 100%);color:#fff;font-size:19px;letter-spacing:.02em;padding:20px 34px;
     box-shadow:0 8px 0 -1px #0f7a37,0 18px 34px -12px rgba(22,163,74,.75);text-shadow:0 1px 0 rgba(0,0,0,.18);position:relative;overflow:hidden;animation:pulse 2.2s ease-in-out infinite}
@@ -397,6 +409,16 @@
         <div class="mk-seal">⚡<b>ACESSO<br>IMEDIATO</b></div>
         <div class="mk-cert">🏆 Certificado de Campeão</div>
       </div>
+    </div>
+    <div class="cats">
+        <div class="ci"><div class="ci-th"><img src="img/tipo-desenhar.jpg" alt="" loading="lazy" width="96" height="72"></div><div><small>TIPO 01 · 6 MISSÕES</small><b>Desenhar e criar</b></div></div>
+        <div class="ci"><div class="ci-th"><img src="img/tipo-construir.jpg" alt="" loading="lazy" width="96" height="72"></div><div><small>TIPO 02 · 6 MISSÕES</small><b>Construir com sucata</b></div></div>
+        <div class="ci"><div class="ci-th"><img src="img/tipo-experimentar.jpg" alt="" loading="lazy" width="96" height="72"></div><div><small>TIPO 03 · 6 MISSÕES</small><b>Experimentos que parecem mágica</b></div></div>
+        <div class="ci"><div class="ci-th"><img src="img/tipo-movimento.jpg" alt="" loading="lazy" width="96" height="72"></div><div><small>TIPO 04 · 6 MISSÕES</small><b>Movimento e caça ao tesouro</b></div></div>
+        <div class="ci"><div class="ci-th"><img src="img/tipo-familia.jpg" alt="" loading="lazy" width="96" height="72"></div><div><small>TIPO 05 · 6 MISSÕES</small><b>Missões em família</b></div></div>
+        <div class="ci"><div class="ci-th"><img src="img/calendario.jpg" alt="" loading="lazy" width="96" height="72"></div><div><small>INCLUSO</small><b>Calendário de 30 dias</b></div></div>
+        <div class="ci"><div class="ci-th"><span class="ci-em">⭐</span></div><div><small>INCLUSO</small><b>Adesivos de conquista</b></div></div>
+        <div class="ci"><div class="ci-th"><span class="ci-em">🏆</span></div><div><small>INCLUSO</small><b>Certificado de Campeão</b></div></div>
     </div>
   </div>
 </header>
