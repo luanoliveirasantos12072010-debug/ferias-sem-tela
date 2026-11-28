@@ -53,7 +53,6 @@
   .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
   .chip{background:#fff;border-radius:12px;padding:8px 12px;font-size:14px;font-weight:700;box-shadow:0 4px 14px -8px rgba(28,35,64,.4)}
   .hero .chips{justify-content:center}
-  .hero .cal{max-width:440px;margin:46px auto 0;text-align:left}
 
   /* calendário (visual do hero) */
   .cal{background:#fff;border-radius:28px;padding:22px;box-shadow:var(--shadow);border:3px solid var(--navy);transform:rotate(2deg);position:relative}
@@ -227,6 +226,33 @@
   }
   @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
+
+  /* VSL (espaço reservado) */
+  .vsl{position:relative;max-width:760px;margin:6px auto 30px;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#1c2340;box-shadow:0 22px 50px -22px rgba(15,36,68,.55);border:4px solid #fff}
+  .vsl iframe,.vsl video{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .vsl .ph{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:12px;color:#cfd9ee;font-weight:700}
+  .vsl .ph .play{width:78px;height:78px;border-radius:50%;background:#16a34a;display:grid;place-items:center;box-shadow:0 0 0 10px rgba(22,163,74,.25)}
+  .vsl .ph .play::after{content:"";border-left:24px solid #fff;border-top:15px solid transparent;border-bottom:15px solid transparent;margin-left:6px}
+
+  /* fotos */
+  .photos{background:#fff}
+  .pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:36px;text-align:left}
+  .pcard{margin:0;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 18px 36px -20px rgba(28,35,64,.5);border:2px solid #f3e2c4}
+  .pcard img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+  .pcard figcaption{padding:18px 20px 22px;color:var(--muted);font-size:16px}
+  .pcard figcaption b{display:block;font-family:"Baloo 2",system-ui,sans-serif;font-size:21px;color:var(--navy);margin-bottom:4px;line-height:1.2}
+
+  /* o que você recebe */
+  .kit{background:var(--cream2)}
+  .kit-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+  .kit-list{list-style:none;display:flex;flex-direction:column;gap:14px;margin-top:24px}
+  .kit-list li{display:flex;gap:14px;align-items:flex-start;background:#fff;border-radius:18px;padding:16px 18px;box-shadow:0 8px 20px -14px rgba(28,35,64,.45)}
+  .kit-list span{flex:none;width:46px;height:46px;border-radius:14px;background:var(--cream);display:grid;place-items:center;font-size:24px}
+  .kit-list b{display:block;color:var(--navy);font-size:18px}
+  .kit-list div{color:var(--muted);font-size:16px}
+  .kit .cal{max-width:440px;margin:0 auto}
+  @media(max-width:900px){.pgrid{grid-template-columns:1fr}.kit-grid{grid-template-columns:1fr}}
+
   /* ===== destaques (botão verde, selos, títulos de seção) ===== */
   .btn{background:linear-gradient(180deg,#2ad06b 0%,#16a34a 100%);color:#fff;font-size:19px;letter-spacing:.02em;padding:20px 34px;
     box-shadow:0 8px 0 -1px #0f7a37,0 18px 34px -12px rgba(22,163,74,.75);text-shadow:0 1px 0 rgba(0,0,0,.18);position:relative;overflow:hidden;animation:pulse 2.2s ease-in-out infinite}
@@ -287,12 +313,49 @@
     <span class="badge2">★ OFERTA DE LANÇAMENTO</span>
     <h1>Faça seu filho <span class="hl">largar a tela</span> e completar 30 missões <span class="hl">nestas férias</span></h1>
     <p class="lead"><b>30 missões passo a passo</b> com papel, caixa de papelão, tampinhas e coisas que você já tem em casa. Primeiro ele cumpre a missão do dia, depois cola a estrela no calendário e, no fim, ganha o certificado de Campeão das Férias. Sem você precisar inventar nada.</p>
-    <a class="btn" href="#planos">QUERO O FÉRIAS SEM TELA →</a>
+    <!-- ===== VSL: espaço reservado. Cole aqui o código do vídeo (iframe) no lugar da div "ph" ===== -->
+    <div class="vsl" id="vsl">
+      <div class="ph"><span class="play"></span><span>Seu vídeo (VSL) entra aqui</span></div>
+    </div>
+
+    <a class="btn" href="#planos">VER OS PLANOS ↓</a>
     <div class="chips">
       <span class="chip">📩 Chega na hora no e-mail</span>
       <span class="chip">🖨️ É só imprimir</span>
       <span class="chip">🧒 Níveis por idade</span>
       <span class="chip">🛡️ Garantia de 7 dias</span>
+    </div>
+  </div>
+</header>
+
+
+<!-- FOTOS: NA PRÁTICA -->
+<section class="photos">
+  <div class="wrap center">
+    <span class="tag">Na prática</span>
+    <h2 class="sec-title">É assim que ficam as férias com o Férias Sem Tela</h2>
+    <p class="sec-sub">Todo dia seu filho recebe uma missão nova. Ele cumpre, cola a estrela no calendário e já quer saber qual é a de amanhã.</p>
+    <div class="pgrid">
+      <figure class="pcard"><img src="img/pintando.jpg" alt="Menina pintando a folha da missão do dia na mesa da cozinha" loading="lazy" width="512" height="288"><figcaption><b>1. Ele desenha e cria</b>As missões de arte já vêm em folhas prontas para imprimir: é só entregar o lápis de cor.</figcaption></figure>
+      <figure class="pcard"><img src="img/construindo.jpg" alt="Menino montando um carrinho com rolo de papel e tampinhas" loading="lazy" width="512" height="288"><figcaption><b>2. Ele constrói com sucata</b>Rolo de papel, tampinha e caixa de papelão viram carrinho, robô e castelo, com o passo a passo da missão.</figcaption></figure>
+      <figure class="pcard"><img src="img/calendario.jpg" alt="Mãe e filhos colando uma estrela no calendário de férias na geladeira" loading="lazy" width="512" height="288"><figcaption><b>3. Missão cumprida, estrela no calendário</b>O calendário fica na geladeira. No dia 30, ele ganha o certificado de Campeão das Férias.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- O QUE VOCÊ RECEBE -->
+<section class="kit">
+  <div class="wrap kit-grid">
+    <div>
+      <span class="tag">O que você recebe</span>
+      <h2 class="sec-title">Tudo pronto em PDF. É só imprimir.</h2>
+      <p class="sec-sub">Logo depois da compra, chega no seu e-mail um arquivo com tudo o que você precisa para as férias inteiras:</p>
+      <ul class="kit-list">
+        <li><span>📘</span><div><b>30 missões, uma por dia</b>Cada página traz o nome da missão, o tempo (15 a 40 min), os materiais de casa e o passo a passo, em 2 níveis: 4 a 6 e 7 a 10 anos.</div></li>
+        <li><span>📅</span><div><b>Calendário de 30 dias</b>Para colar na geladeira e acompanhar o progresso das férias.</div></li>
+        <li><span>⭐</span><div><b>Adesivos de conquista</b>Uma folha de estrelas para recortar e colar a cada missão cumprida.</div></li>
+        <li><span>🏆</span><div><b>Certificado de Campeão das Férias</b>Para entregar no dia 30, com o nome do seu filho.</div></li>
+      </ul>
     </div>
     <div class="cal" aria-label="Exemplo do calendário de missões">
       <h3>Minhas Férias Sem Tela</h3>
@@ -309,7 +372,7 @@
       <span class="sticker s2">Sem tela ✌️</span>
     </div>
   </div>
-</header>
+</section>
 
 <!-- DOR -->
 <section class="pain">
