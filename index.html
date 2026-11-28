@@ -254,6 +254,39 @@
   .kit .cal{max-width:440px;margin:0 auto}
   @media(max-width:900px){.pgrid{grid-template-columns:1fr}.kit-grid{grid-template-columns:1fr}}
 
+
+  /* mockup do produto */
+  .mock{max-width:760px;margin:44px auto 0;container-type:inline-size}
+  .mk{position:relative;aspect-ratio:16/11;border-radius:28px;background:radial-gradient(120% 90% at 50% 0,#2f3f86 0,#1c2340 70%);box-shadow:0 30px 60px -30px rgba(28,35,64,.7);overflow:hidden;font-family:"Baloo 2",system-ui,sans-serif;text-align:center}
+  .mk img{display:block;width:100%;height:100%;object-fit:cover}
+  .mk-laptop{position:absolute;left:22%;top:6%;width:56%}
+  .mk-screen{position:relative;aspect-ratio:16/10;border:1.4cqw solid #0d1226;border-radius:2cqw;overflow:hidden;background:#000}
+  .mk-over{position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,18,38,.85) 0,rgba(13,18,38,.35) 55%,transparent);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding-left:5%;color:#fff;text-align:left;line-height:.95}
+  .mk-over b{font-size:12cqw;color:var(--sun);text-shadow:0 .4cqw 0 #c98a00}
+  .mk-over span{font-size:4.6cqw;font-weight:800}
+  .mk-over i{font-style:normal;font-size:1.7cqw;margin-top:1.4cqw;background:var(--coral);padding:.6cqw 1.2cqw;border-radius:99px;font-family:"Nunito",sans-serif;font-weight:800}
+  .mk-base{height:2.2cqw;margin:0 -6%;background:linear-gradient(#c9cfe2,#8d95b3);border-radius:0 0 2cqw 2cqw}
+  .mk-phone{position:absolute;left:5%;top:20%;width:17%;aspect-ratio:9/18;background:#0d1226;border-radius:3cqw;padding:1.1cqw;box-shadow:0 2cqw 4cqw -1cqw rgba(0,0,0,.6)}
+  .mk-ph-in{height:100%;background:#fff;border-radius:2.2cqw;padding:2cqw 1.4cqw;display:flex;flex-direction:column;align-items:center;gap:1.2cqw}
+  .mk-ph-in b{font-size:3cqw;color:var(--navy);line-height:1}
+  .mk-ph-in small{font-family:"Nunito",sans-serif;font-size:1.3cqw;font-weight:800;color:var(--muted);line-height:1.2}
+  .mk-cal{display:grid;grid-template-columns:repeat(3,1fr);gap:.6cqw;width:100%}
+  .mk-cal i{aspect-ratio:1;border-radius:.6cqw;background:var(--cream)}
+  .mk-cal i.d{background:var(--mint)}.mk-cal i.t{background:var(--coral)}.mk-cal i.w{background:var(--sun)}
+  .mk-tab{position:absolute;right:4.5%;top:14%;width:22%;aspect-ratio:3/4;background:#0d1226;border-radius:2.4cqw;padding:1.1cqw;transform:rotate(3deg);box-shadow:0 2cqw 4cqw -1cqw rgba(0,0,0,.6)}
+  .mk-tab-in{height:100%;background:var(--sun);border-radius:1.6cqw;overflow:hidden;display:flex;flex-direction:column}
+  .mk-tab-in em,.mk-book em{font-style:normal;font-size:1.5cqw;font-weight:800;color:var(--navy);padding-top:1.2cqw;letter-spacing:.05em}
+  .mk-tab-in b{font-size:2.5cqw;line-height:1;color:var(--navy);padding:.4cqw 1cqw 1cqw}
+  .mk-tab-in img{flex:1;min-height:0}
+  .mk-books{position:absolute;left:24%;right:22%;bottom:5%;display:grid;grid-template-columns:repeat(3,1fr);gap:2%}
+  .mk-book{aspect-ratio:3/3.6;background:var(--sun);border-radius:1cqw;overflow:hidden;display:flex;flex-direction:column;box-shadow:-.8cqw 1.4cqw 2.4cqw -.6cqw rgba(0,0,0,.6);border-left:1cqw solid #e5a91d}
+  .mk-book b{font-size:2.1cqw;line-height:1;color:var(--navy);padding:.4cqw .8cqw .8cqw}
+  .mk-book img{flex:1;min-height:0}
+  .mk-pact{flex:1;display:grid;place-items:center;background:#fff;font-size:6cqw}
+  .mk-seal{position:absolute;left:3%;bottom:4%;width:16%;aspect-ratio:1;border-radius:50%;background:var(--sun);border:.6cqw dashed var(--navy);display:grid;place-items:center;align-content:center;color:var(--navy);font-size:3cqw;line-height:1;transform:rotate(-10deg);box-shadow:0 1cqw 2cqw rgba(0,0,0,.4)}
+  .mk-seal b{font-size:1.9cqw}
+  .mk-cert{position:absolute;right:3%;bottom:6%;background:#fff;color:var(--navy);font-size:1.8cqw;font-weight:800;padding:1cqw 1.6cqw;border-radius:99px;transform:rotate(4deg);box-shadow:0 1cqw 2cqw rgba(0,0,0,.35)}
+
   /* ===== destaques (botão verde, selos, títulos de seção) ===== */
   .btn{background:linear-gradient(180deg,#2ad06b 0%,#16a34a 100%);color:#fff;font-size:19px;letter-spacing:.02em;padding:20px 34px;
     box-shadow:0 8px 0 -1px #0f7a37,0 18px 34px -12px rgba(22,163,74,.75);text-shadow:0 1px 0 rgba(0,0,0,.18);position:relative;overflow:hidden;animation:pulse 2.2s ease-in-out infinite}
@@ -331,6 +364,39 @@
       <span class="chip">🖨️ É só imprimir</span>
       <span class="chip">🧒 Níveis por idade</span>
       <span class="chip">🛡️ Garantia de 7 dias</span>
+    </div>
+
+    <!-- MOCKUP DO PRODUTO -->
+    <div class="mock" aria-label="Tudo o que vem no Férias Sem Tela">
+      <div class="mk">
+        <div class="mk-laptop">
+          <div class="mk-screen">
+            <img src="img/calendario.jpg" alt="">
+            <div class="mk-over"><b>30</b><span>MISSÕES<br>SEM TELA</span><i>FÉRIAS SEM TELA · 4 A 10 ANOS</i></div>
+          </div>
+          <div class="mk-base"></div>
+        </div>
+        <div class="mk-phone">
+          <div class="mk-ph-in">
+            <b>30 DIAS</b>
+            <div class="mk-cal"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="t"></i><i></i><i></i><i></i><i></i><i></i><i class="w"></i></div>
+            <small>Calendário + adesivos</small>
+          </div>
+        </div>
+        <div class="mk-tab">
+          <div class="mk-tab-in">
+            <em>BÔNUS 1</em><b>50 DESENHOS PASSO A PASSO</b>
+            <img src="img/tipo-desenhar.jpg" alt="">
+          </div>
+        </div>
+        <div class="mk-books">
+          <div class="mk-book"><em>BÔNUS 2</em><b>KIT DIA DE CHUVA</b><img src="img/tipo-movimento.jpg" alt=""></div>
+          <div class="mk-book"><em>BÔNUS 3</em><b>PACTO DA TELA</b><div class="mk-pact">📵✍️</div></div>
+          <div class="mk-book"><em>BÔNUS 4</em><b>MISSÕES COM OS AVÓS</b><img src="img/tipo-familia.jpg" alt=""></div>
+        </div>
+        <div class="mk-seal">⚡<b>ACESSO<br>IMEDIATO</b></div>
+        <div class="mk-cert">🏆 Certificado de Campeão</div>
+      </div>
     </div>
   </div>
 </header>
