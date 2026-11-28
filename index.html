@@ -426,6 +426,12 @@
   /* botão fixo na cor principal de compra (verde) */
   .stk-btn{color:#fff;background:linear-gradient(180deg,#2ad06b 0%,#16a34a 100%);box-shadow:0 6px 0 -1px #0f7a37,0 14px 26px -12px rgba(22,163,74,.75);text-shadow:0 1px 0 rgba(0,0,0,.18)}
   .stk-btn:active{box-shadow:0 2px 0 -1px #0f7a37}
+
+  /* botão do fechamento: menor, cor própria */
+  .btn.btn-final{font-family:"Montserrat",system-ui,sans-serif;font-weight:900;font-size:15px;letter-spacing:.03em;padding:15px 24px;width:auto;
+    background:linear-gradient(180deg,#8b6cff 0%,#6d4aff 100%);box-shadow:0 6px 0 -1px #4b2fd1,0 16px 28px -14px rgba(109,74,255,.8)}
+  .btn.btn-final:hover{box-shadow:0 4px 0 -1px #4b2fd1,0 12px 22px -12px rgba(109,74,255,.8)}
+  .btn.btn-final:active{box-shadow:0 2px 0 -1px #4b2fd1}
   @media(prefers-reduced-motion:reduce){.btn,.btn::after{animation:none}}
 </style>
 </head>
@@ -664,8 +670,7 @@
   <div class="wrap">
     <h2>As férias vão passar de qualquer jeito. A diferença é como ele vai lembrar delas.</h2>
     <p>Comece hoje o Férias Sem Tela e transforme os próximos 30 dias em conquistas, criações e risadas — longe da tela.</p>
-    <div class="fp">R$ 27</div>
-    <a class="btn" href="#planos">QUERO COMEÇAR A MISSÃO HOJE →</a>
+    <a class="btn btn-final" href="#planos">QUERO COMEÇAR A MISSÃO HOJE →</a>
     <p class="small-note">Acesso imediato · Pagamento único · Garantia de 7 dias</p>
   </div>
 </section>
