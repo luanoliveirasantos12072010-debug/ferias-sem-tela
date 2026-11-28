@@ -239,7 +239,7 @@
   .photos{background:#fff}
   .pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:36px;text-align:left}
   .pcard{margin:0;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 18px 36px -20px rgba(28,35,64,.5);border:2px solid #f3e2c4}
-  .pcard img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+  .pcard img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
   .pcard figcaption{padding:18px 20px 22px;color:var(--muted);font-size:16px}
   .pcard figcaption b{display:block;font-family:"Baloo 2",system-ui,sans-serif;font-size:21px;color:var(--navy);margin-bottom:4px;line-height:1.2}
 
@@ -288,6 +288,12 @@
   .type h3{font-size:23px}
   .type p{font-size:16px}
   @media(max-width:620px){.btn{font-size:17px;padding:18px 18px}}
+
+  /* fotos nos tipos de missão */
+  .type{padding:0 0 22px;overflow:hidden;min-height:0}
+  .type .tp{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;margin-bottom:6px;border-bottom:4px solid rgba(255,255,255,.55)}
+  .type .em,.type h3,.type p{padding:0 18px}
+  .type .em{font-size:30px;margin-top:-34px;position:relative;width:56px;height:56px;padding:0;margin-left:16px;display:grid;place-items:center;background:#fff;border-radius:16px;box-shadow:0 8px 18px -8px rgba(0,0,0,.4)}
   @media(prefers-reduced-motion:reduce){.btn,.btn::after{animation:none}}
 </style>
 </head>
@@ -434,11 +440,11 @@
     <h2 class="sec-title">30 missões em 5 tipos de desafio</h2>
     <p class="sec-sub">As missões se alternam para ele nunca enjoar. Cada uma tem dois níveis: 4 a 6 anos e 7 a 10 anos — serve até para irmãos de idades diferentes.</p>
     <div class="types" style="text-align:left">
-      <div class="type t1"><span class="em">🎨</span><h3>Desenhar e criar</h3><p>Desenho guiado, história em quadrinhos, arte com folhas e tampinhas.</p></div>
-      <div class="type t2"><span class="em">🔧</span><h3>Construir</h3><p>Carrinho, robô e castelo com caixa, rolo de papel e sucata.</p></div>
-      <div class="type t3"><span class="em">🧪</span><h3>Experimentar</h3><p>Experimentos simples com coisas da cozinha que parecem mágica.</p></div>
-      <div class="type t4"><span class="em">🏃</span><h3>Movimento</h3><p>Caça ao tesouro, circuito na sala, brincadeiras para gastar energia.</p></div>
-      <div class="type t5"><span class="em">👨‍👩‍👧</span><h3>Em família</h3><p>Missões rápidas para fazer junto com você, os irmãos ou os avós.</p></div>
+      <div class="type t1"><img class="tp" src="img/tipo-desenhar.jpg" alt="Menino desenhando uma história em quadrinhos" loading="lazy" width="640" height="480"><span class="em">🎨</span><h3>Desenhar e criar</h3><p>Desenho guiado, história em quadrinhos, arte com folhas e tampinhas.</p></div>
+      <div class="type t2"><img class="tp" src="img/tipo-construir.jpg" alt="Crianças montando castelo e robô de papelão" loading="lazy" width="640" height="480"><span class="em">🔧</span><h3>Construir</h3><p>Carrinho, robô e castelo com caixa, rolo de papel e sucata.</p></div>
+      <div class="type t3"><img class="tp" src="img/tipo-experimentar.jpg" alt="Menina fazendo vulcão de bicarbonato na cozinha" loading="lazy" width="640" height="480"><span class="em">🧪</span><h3>Experimentar</h3><p>Experimentos simples com coisas da cozinha que parecem mágica.</p></div>
+      <div class="type t4"><img class="tp" src="img/tipo-movimento.jpg" alt="Crianças brincando de caça ao tesouro na sala" loading="lazy" width="640" height="480"><span class="em">🏃</span><h3>Movimento</h3><p>Caça ao tesouro, circuito na sala, brincadeiras para gastar energia.</p></div>
+      <div class="type t5"><img class="tp" src="img/tipo-familia.jpg" alt="Avó, pai e crianças jogando um jogo de papel no tapete" loading="lazy" width="640" height="480"><span class="em">👨‍👩‍👧</span><h3>Em família</h3><p>Missões rápidas para fazer junto com você, os irmãos ou os avós.</p></div>
     </div>
   </div>
 </section>
