@@ -194,7 +194,7 @@
   footer a{color:#cfd5ee;margin:0 8px}
 
   /* barra fixa no celular */
-  .sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,248,236,.96);backdrop-filter:blur(8px);border-top:1px solid #f0e2c4;padding:10px 14px;display:flex;align-items:center;gap:12px;justify-content:center}
+  .sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,248,236,.96);backdrop-filter:blur(8px);border-top:1px solid #f0e2c4;padding:10px 170px 10px 14px;display:flex;align-items:center;gap:12px;justify-content:flex-start}
   .sticky .sp{font-weight:800;color:var(--navy);line-height:1.1;font-size:14px}
   .sticky .sp b{font-family:"Baloo 2",system-ui,sans-serif;font-size:22px;display:block}
   .sticky .btn{padding:13px 22px;font-size:16px;box-shadow:0 6px 0 -2px #d94a2b}
@@ -218,12 +218,15 @@
     .btn{width:100%}
     .sticky .btn{width:auto}
   }
+  @media(max-width:429px){
+    .sticky .sp{display:none}
+  }
   @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 
-<div class="topbar">🌞 <b>Especial de Férias</b> · Acesso imediato por e-mail · 100% digital · Garantia de 7 dias</div>
+<div class="topbar">⚡ Acesso imediato por e-mail · 100% digital · Garantia de 7 dias</div>
 
 <!-- HERO -->
 <header class="hero">
