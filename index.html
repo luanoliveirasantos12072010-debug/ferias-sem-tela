@@ -37,7 +37,7 @@
   .small-note{font-size:14px;color:var(--muted);margin-top:14px}
 
   /* topo */
-  .topbar{background:var(--navy);color:#fff;text-align:center;font-size:14px;font-weight:700;padding:10px 14px}
+  .topbar{background:linear-gradient(90deg,#16a34a,#22c55e);color:#fff;text-align:center;font-size:14px;font-weight:700;padding:10px 14px}
   .topbar b{color:var(--sun)}
 
   /* hero (centralizado, fundo creme suave) */
@@ -310,7 +310,8 @@
 
   /* carrossel automático */
   .car-t{font-size:22px;margin:4px 0 16px}
-  .car{overflow-x:auto;overflow-y:hidden;margin:0 -20px;padding:6px 20px 18px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%);scrollbar-width:none;-webkit-overflow-scrolling:touch;cursor:grab;touch-action:pan-x pan-y}
+  .car{overflow-x:auto;overflow-y:hidden;margin:0 -20px;padding:6px 20px 18px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%);scrollbar-width:none;cursor:default;touch-action:pan-y}
+  .car{overflow-x:hidden}
   .car::-webkit-scrollbar{display:none}
   .car-track{display:flex;gap:16px;width:max-content}
   .cr-it{flex:none;width:330px;margin:0;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 14px 28px -16px rgba(28,35,64,.6);position:relative;user-select:none}
@@ -722,17 +723,9 @@
   var car=document.getElementById('car'),track=document.getElementById('carTrack');
   if(!car||!track)return;
   track.innerHTML+=track.innerHTML; /* duplica para loop infinito */
-  var speed=0.95,pos=0,down=false,startX=0,startPos=0,moved=false;
-  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var speed=90,pos=0,last=0; /* pixels por segundo; nunca para */
   function half(){return track.scrollWidth/2}
-  function wrap(){var h=half();if(pos>=h)pos-=h;if(pos<0)pos+=h}
-  function tick(){if(!down&&!reduce){pos+=speed;wrap();car.scrollLeft=pos}requestAnimationFrame(tick)}
-  car.addEventListener('scroll',function(){if(down)pos=car.scrollLeft;});
-  car.addEventListener('touchstart',function(){down=true;pos=car.scrollLeft},{passive:true});
-  car.addEventListener('touchend',function(){pos=car.scrollLeft;wrap();down=false},{passive:true});
-  car.addEventListener('mousedown',function(e){down=true;moved=false;startX=e.clientX;startPos=car.scrollLeft});
-  window.addEventListener('mousemove',function(e){if(!down)return;var dx=e.clientX-startX;if(Math.abs(dx)>4)moved=true;pos=startPos-dx;wrap();car.scrollLeft=pos});
-  window.addEventListener('mouseup',function(){down=false});
+  function tick(t){if(last){pos+=speed*Math.min((t-last)/1000,0.05);var h=half();if(pos>=h)pos-=h;car.scrollLeft=pos}last=t;requestAnimationFrame(tick)}
   requestAnimationFrame(tick);
 })();
 </script>
