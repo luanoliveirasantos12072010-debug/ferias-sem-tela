@@ -814,5 +814,42 @@ b.addEventListener('click',function(e){e.preventDefault();m.hidden=false;documen
 m.addEventListener('click',function(e){if(e.target===m||e.target.closest('[data-upclose]')){m.hidden=true;document.body.classList.remove('up-open');}});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){m.hidden=true;document.body.classList.remove('up-open');}});})();
 </script>
+<div class="up" id="indeciso" role="dialog" aria-modal="true" aria-labelledby="inT" hidden>
+  <div class="up-card">
+    <button class="up-x" type="button" data-inclose aria-label="Fechar">×</button>
+    <span class="up-tag">🤔 AINDA PENSANDO?</span>
+    <h3 id="inT">A gente quer muito que seu filho tenha <span>férias longe da tela</span></h3>
+    <p class="up-sub">Por isso, liberamos o <b>Plano Pro completo</b> com desconto, só nesta visita:</p>
+    <div class="up-five"><small>Plano Pro por</small><b>R$ 15</b><small>em vez de R$ 27</small></div>
+    <ul class="up-list">
+      <li>🏆 <b>Certificado de Campeão</b> com o nome dele</li>
+      <li>🎁 <b>5 bônus exclusivos</b> para as férias inteiras</li>
+      <li>🛡️ <b>Garantia de 7 dias:</b> se não gostar, devolvemos tudo</li>
+    </ul>
+    <a class="btn full up-yes" href="https://pay.cakto.com.br/cm5azqt">QUERO O PRO POR R$ 15 →</a>
+    <button class="up-no" type="button" data-inclose>Agora não, obrigado</button>
+  </div>
+</div>
+<script>
+(function(){var m=document.getElementById('indeciso');if(!m)return;
+var done=false;try{done=sessionStorage.getItem('fstInd')==='1'}catch(e){}
+if(done)return;
+var t0=Date.now(),dirChanges=0,lastY=window.scrollY,lastDir=0,maxY=0,clicouCompra=false;
+function open(){if(done||clicouCompra)return;var u=document.getElementById('upsell');if(u&&!u.hidden)return;
+ done=true;try{sessionStorage.setItem('fstInd','1')}catch(e){}m.hidden=false;document.body.classList.add('up-open');}
+function close(){m.hidden=true;document.body.classList.remove('up-open');}
+m.addEventListener('click',function(e){if(e.target===m||e.target.closest('[data-inclose]'))close();});
+/* se a pessoa já clicou para comprar, não mostra */
+document.addEventListener('click',function(e){var a=e.target.closest('a[href*="pay.cakto"]');if(a)clicouCompra=true;});
+/* 1) depois de 1 minuto e meio na página */
+setTimeout(open,90000);
+/* 2) indecisa: depois de 45 segundos, sobe e desce várias vezes ou chega no fim e volta para cima */
+window.addEventListener('scroll',function(){var y=window.scrollY,d=y>lastY?1:(y<lastY?-1:0);
+ if(Math.abs(y-lastY)<40)return;
+ if(d&&lastDir&&d!==lastDir)dirChanges++;if(d)lastDir=d;lastY=y;maxY=Math.max(maxY,y);
+ var fim=maxY>document.body.scrollHeight-window.innerHeight*1.6;
+ if(Date.now()-t0>45000&&(dirChanges>=6||(fim&&d===-1&&y<maxY-window.innerHeight*1.5)))open();},{passive:true});
+})();
+</script>
 </body>
 </html>
