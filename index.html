@@ -503,6 +503,23 @@
   .up-no{display:block;margin-top:14px;color:#6b7280;font-size:13.5px;text-decoration:underline}
   @media(prefers-reduced-motion:reduce){.btn,.btn::after{animation:none}}
 </style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '2591578537989190');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt=""
+src="https://www.facebook.com/tr?id=2591578537989190&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 </head>
 <body>
 
@@ -849,6 +866,22 @@ window.addEventListener('scroll',function(){var y=window.scrollY,d=y>lastY?1:(y<
  if(d&&lastDir&&d!==lastDir)dirChanges++;if(d)lastDir=d;lastY=y;maxY=Math.max(maxY,y);
  var fim=maxY>document.body.scrollHeight-window.innerHeight*1.6;
  if(Date.now()-t0>45000&&(dirChanges>=6||(fim&&d===-1&&y<maxY-window.innerHeight*1.5)))open();},{passive:true});
+})();
+</script>
+<script>
+(function(){
+  function t(n,d){try{if(window.fbq)fbq('track',n,d||{});}catch(e){}}
+  var precos={'fh4yiet_1390364':['Plano Básico',10],'4c93c7y_1390380':['Plano Pro',27],'cm5azqt':['Plano Pro (oferta R$ 15)',15]};
+  document.addEventListener('click',function(e){
+    if(e.target.closest('#btnBasico')){t('AddToCart',{content_name:'Plano Básico',value:10,currency:'BRL'});return;}
+    var a=e.target.closest('a[href*="pay.cakto.com.br"]');
+    if(a){var k=Object.keys(precos).filter(function(x){return a.href.indexOf(x)>-1})[0];var p=precos[k]||['Férias Sem Tela',0];
+      t('InitiateCheckout',{content_name:p[0],value:p[1],currency:'BRL'});return;}
+  },true);
+  var v=document.getElementById('vslVideo'),b=document.getElementById('vslSom'),vc=false;
+  if(b)b.addEventListener('click',function(){if(!vc){vc=true;t('ViewContent',{content_name:'VSL Férias Sem Tela'});}});
+  var pl=document.getElementById('planos'),seen=false;
+  if(pl&&'IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting&&!seen){seen=true;t('ViewContent',{content_name:'Planos'});}})},{threshold:.3}).observe(pl);}
 })();
 </script>
 </body>
