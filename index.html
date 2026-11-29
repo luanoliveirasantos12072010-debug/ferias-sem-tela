@@ -470,6 +470,10 @@
   .vsl-som .vs-t{font-weight:800;font-size:16px}
   .vsl-som .vs-s{font-weight:900;font-size:19px;letter-spacing:.02em}
   .vsl-som.off{display:none}
+  .vsl-bar{position:absolute;left:0;right:0;bottom:0;height:6px;background:rgba(255,255,255,.25);z-index:2}
+  .vsl-bar i{display:block;height:100%;width:0;background:#16a34a;transition:width .3s linear}
+  .vsl-pp{position:absolute;inset:0;background:transparent;border:0;cursor:pointer;z-index:1}
+  .vsl-pp.pausado::after{content:"▶";position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;background:rgba(22,163,74,.92);color:#fff;font-size:36px;display:grid;place-items:center;padding-left:6px}
   @keyframes vsPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
   .bcard.bwide{grid-column:1/-1}
   .up{position:fixed;inset:0;z-index:200;background:rgba(10,14,30,.62);display:flex;align-items:center;justify-content:center;padding:18px}
@@ -546,6 +550,8 @@ src="https://www.facebook.com/tr?id=2591578537989190&ev=PageView&noscript=1"
     <!-- ===== VSL: espaço reservado. Cole aqui o código do vídeo (iframe) no lugar da div "ph" ===== -->
     <div class="vsl" id="vsl">
       <video id="vslVideo" src="video/vsl.mp4" poster="video/vsl-capa.jpg" autoplay muted loop playsinline preload="auto"></video>
+      <div class="vsl-bar" id="vslBar"><i></i></div>
+      <button class="vsl-pp" id="vslPP" type="button" aria-label="Pausar ou continuar o vídeo" hidden></button>
       <button class="vsl-som" id="vslSom" type="button"><span class="vs-ico">🔊</span><span class="vs-t">Seu vídeo já começou</span><span class="vs-s">Toque para ouvir</span></button>
     </div>
 
@@ -806,8 +812,16 @@ function f(){var r=k.getBoundingClientRect();b.classList.toggle('show',r.bottom<
 window.addEventListener('scroll',f,{passive:true});window.addEventListener('resize',f);f();})();
 </script>
 <script>
-(function(){var v=document.getElementById('vslVideo'),b=document.getElementById('vslSom');if(!v||!b)return;
-b.addEventListener('click',function(){v.muted=false;v.loop=false;v.currentTime=0;v.controls=true;v.play();b.classList.add('off');});
+(function(){var v=document.getElementById('vslVideo'),b=document.getElementById('vslSom'),pp=document.getElementById('vslPP'),bar=document.querySelector('#vslBar i');if(!v||!b)return;
+var ativo=false,marcas={},etapas=[[3,'VSL_3s'],[10,'VSL_10s'],[20,'VSL_20s'],[30,'VSL_30s'],[38,'VSL_final']];
+function ev(n,d){try{if(window.fbq)fbq('trackCustom',n,d||{});}catch(e){}}
+b.addEventListener('click',function(){v.muted=false;v.loop=false;v.currentTime=0;v.play();b.classList.add('off');pp.hidden=false;ativo=true;ev('VSL_Play');});
+pp.addEventListener('click',function(){if(v.paused){v.play();pp.classList.remove('pausado');}else{v.pause();pp.classList.add('pausado');}});
+v.addEventListener('timeupdate',function(){if(!ativo||!v.duration)return;
+  var x=v.currentTime/v.duration,f=1-Math.pow(1-x,2.2); /* barra rápida no começo e mais lenta no fim */
+  bar.style.width=(f*100).toFixed(1)+'%';
+  etapas.forEach(function(e){if(v.currentTime>=e[0]&&!marcas[e[1]]){marcas[e[1]]=1;ev(e[1],{segundos:e[0]});}});});
+v.addEventListener('ended',function(){bar.style.width='100%';if(!marcas.VSL_final){marcas.VSL_final=1;ev('VSL_final');}});
 })();
 </script>
 <div class="up" id="upsell" role="dialog" aria-modal="true" aria-labelledby="upT" hidden>
