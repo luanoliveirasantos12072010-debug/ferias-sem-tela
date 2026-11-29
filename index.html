@@ -478,8 +478,8 @@
   .up-card{position:relative;width:100%;max-width:420px;background:#fff;border-radius:24px;padding:26px 22px 20px;text-align:center;box-shadow:0 30px 60px -20px rgba(0,0,0,.5);border:3px solid #16a34a;animation:upPop .3s ease}
   @keyframes upPop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
   .up-x{position:absolute;top:8px;right:12px;border:0;background:none;font-size:30px;line-height:1;color:#8a90a6;cursor:pointer}
-  .up-tag{display:inline-block;background:#fff2cc;color:#b45309;font-weight:800;font-size:12.5px;letter-spacing:.04em;padding:6px 12px;border-radius:99px}
-  .up-card h3{font-family:"Montserrat",system-ui,sans-serif;font-weight:900;font-size:25px;line-height:1.2;color:#0f1530;margin:12px 0 8px}
+  .up-tag{display:inline-block;background:#e5484d;color:#fff;font-weight:900;font-size:14px;letter-spacing:.04em;padding:6px 12px;border-radius:99px}
+  .up-card h3{font-family:"Montserrat",system-ui,sans-serif;font-weight:900;font-size:25px;line-height:1.2;color:#0f1530;margin:12px 0 12px}
   .up-card h3 span{color:#16a34a}
   .up-sub{color:#3a4163;font-size:15.5px;margin:0 0 12px}
   .up-list{list-style:none;padding:0;margin:0 0 14px;text-align:left;display:grid;gap:8px}
@@ -488,6 +488,16 @@
   .up-price s{color:#8a90a6;font-size:18px}
   .up-price b{font-family:"Montserrat",system-ui,sans-serif;font-weight:900;font-size:46px;color:#16a34a;line-height:1}
   .up-yes{font-size:16px}
+  .up-five{margin:14px auto 4px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#4ade80,#16a34a 70%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 0 8px #dcfce7,0 18px 30px -12px rgba(22,163,74,.7);animation:upPulse 1.6s ease-in-out infinite}
+  .up-five b{font-family:"Montserrat",system-ui,sans-serif;font-weight:900;font-size:58px;line-height:1;letter-spacing:-.02em}
+  .up-five small{font-weight:800;font-size:17px;text-transform:uppercase;letter-spacing:.05em}
+  @keyframes upPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+  .up-cmp{display:flex;align-items:center;justify-content:center;gap:12px;margin:4px 0 14px}
+  .up-cmp div{border-radius:14px;padding:8px 16px;background:#f1f2f6;text-align:center}
+  .up-cmp div small{display:block;font-size:12px;font-weight:700;color:#6b7280;text-transform:uppercase}
+  .up-cmp div b{font-family:"Montserrat",system-ui,sans-serif;font-weight:900;font-size:22px;color:#6b7280}
+  .up-cmp div.on{background:#16a34a}.up-cmp div.on small,.up-cmp div.on b{color:#fff}
+  .up-cmp i{font-style:normal;font-size:24px;color:#16a34a;font-weight:900}
   .up-no{display:block;margin-top:14px;color:#6b7280;font-size:13.5px;text-decoration:underline}
   @media(prefers-reduced-motion:reduce){.btn,.btn::after{animation:none}}
 </style>
@@ -784,15 +794,14 @@ b.addEventListener('click',function(){v.muted=false;v.loop=false;v.currentTime=0
 <div class="up" id="upsell" role="dialog" aria-modal="true" aria-labelledby="upT" hidden>
   <div class="up-card">
     <button class="up-x" type="button" data-upclose aria-label="Fechar">×</button>
-    <span class="up-tag">🎁 OFERTA ÚNICA, SÓ AGORA</span>
-    <h3 id="upT">Espera! Leve o <span>Plano Pro</span> por só R$ 15</h3>
-    <p class="up-sub">São só <b>R$ 5 a mais</b> que o Básico, e seu filho ganha muito mais:</p>
+    <span class="up-tag">✋ ESPERA! OFERTA SÓ AGORA</span>
+    <div class="up-five"><small>Por só</small><b>+R$ 5</b><small>a mais</small></div>
+    <h3 id="upT">você leva o <span>Plano Pro completo</span></h3>
+    <div class="up-cmp"><div><small>Básico</small><b>R$ 10</b></div><i>→</i><div class="on"><small>Pro</small><b>R$ 15</b></div></div>
     <ul class="up-list">
-      <li>🏆 <b>Certificado de Campeão</b> com o nome dele</li>
+      <li>🏆 <b>Certificado de Campeão</b> com o nome do seu filho</li>
       <li>🎁 <b>5 bônus exclusivos</b> para as férias inteiras</li>
-      <li>⭐ <b>+30 Missões Extras</b> para depois das férias</li>
     </ul>
-    <div class="up-price"><s>R$ 27</s><b>R$ 15</b></div>
     <a class="btn full up-yes" href="https://pay.cakto.com.br/cm5azqt">SIM, QUERO O PRO POR R$ 15 →</a>
     <a class="up-no" href="https://pay.cakto.com.br/fh4yiet_1390364">Não, obrigado. Quero só o Básico de R$ 10</a>
   </div>
