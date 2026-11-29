@@ -488,15 +488,7 @@
   .up-price s{color:#8a90a6;font-size:18px}
   .up-price b{font-family:"Montserrat",system-ui,sans-serif;font-weight:900;font-size:46px;color:#16a34a;line-height:1}
   .up-yes{font-size:16px}
-  .up-card h3 .red{color:#e5484d}
   .up-no{background:none;border:0;cursor:pointer;font:inherit;width:100%}
-  .up-exit .up-card{border-color:#e5484d}
-  .up-exit .up-five{width:150px;height:150px;margin:8px auto 12px}
-  .up-exit .up-five b{font-size:44px}
-  .up-exit .up-five small{font-size:12px}
-  .up-exit h3{font-size:23px}
-  .up-exit .up-sub{font-size:14.5px;margin-bottom:6px}
-  .up-exit .up-list li{padding:8px 12px;font-size:14.5px}
   .up-card{max-height:calc(100vh - 24px);overflow-y:auto}
   .up-five{margin:14px auto 4px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#4ade80,#16a34a 70%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 0 8px #dcfce7,0 18px 30px -12px rgba(22,163,74,.7);animation:upPulse 1.6s ease-in-out infinite}
   .up-five b{font-family:"Montserrat",system-ui,sans-serif;font-weight:900;font-size:58px;line-height:1;letter-spacing:-.02em}
@@ -821,34 +813,6 @@ b.addEventListener('click',function(){v.muted=false;v.loop=false;v.currentTime=0
 b.addEventListener('click',function(e){e.preventDefault();m.hidden=false;document.body.classList.add('up-open');});
 m.addEventListener('click',function(e){if(e.target===m||e.target.closest('[data-upclose]')){m.hidden=true;document.body.classList.remove('up-open');}});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){m.hidden=true;document.body.classList.remove('up-open');}});})();
-</script>
-<div class="up up-exit" id="exitup" role="dialog" aria-modal="true" aria-labelledby="exT" hidden>
-  <div class="up-card">
-    <button class="up-x" type="button" data-exclose aria-label="Fechar">×</button>
-    <span class="up-tag">⛔ ANTES DE SAIR, LEIA ISSO</span>
-    <h3 id="exT">Seu filho vai passar <span class="red">mais umas férias</span> grudado no celular?</h3>
-    <p class="up-sub">Daqui a pouco as aulas voltam e esse tempo com ele não volta. Por isso, antes de você ir, liberamos uma <b>condição especial</b>:</p>
-    <div class="up-five"><small>Plano Pro por</small><b>R$ 15</b><small>em vez de R$ 27</small></div>
-    <ul class="up-list">
-      <li>🏆 <b>Certificado de Campeão</b> com o nome dele</li>
-      <li>🎁 <b>5 bônus exclusivos</b> para as férias inteiras</li>
-      <li>🛡️ <b>Garantia de 7 dias:</b> se não gostar, devolvemos tudo</li>
-    </ul>
-    <a class="btn full up-yes" href="https://pay.cakto.com.br/cm5azqt">QUERO APROVEITAR POR R$ 15 →</a>
-    <button class="up-no" type="button" data-exclose>Não, prefiro deixar ele no celular</button>
-  </div>
-</div>
-<script>
-(function(){var m=document.getElementById('exitup');if(!m)return;var shown=false;
-try{shown=sessionStorage.getItem('fstExit')==='1'}catch(e){}
-function open(){if(shown)return;var u=document.getElementById('upsell');if(u&&!u.hidden)return;shown=true;try{sessionStorage.setItem('fstExit','1')}catch(e){}m.hidden=false;document.body.classList.add('up-open');}
-function close(){m.hidden=true;document.body.classList.remove('up-open');}
-m.addEventListener('click',function(e){if(e.target===m||e.target.closest('[data-exclose]'))close();});
-/* celular: botão de voltar (mostra uma vez; no segundo toque a pessoa sai normalmente) */
-if(!shown&&window.history&&history.pushState){setTimeout(function(){history.pushState({fst:1},'');},600);
-window.addEventListener('popstate',function(){if(!shown){open();}},{once:true});}
-/* computador: mouse saindo pelo topo da janela */
-document.addEventListener('mouseout',function(e){if(!e.relatedTarget&&e.clientY<=0)open();});})();
 </script>
 </body>
 </html>
