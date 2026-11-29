@@ -460,6 +460,14 @@
   .sticky{transform:translate(-50%,120%);opacity:0;pointer-events:none;transition:transform .35s ease,opacity .35s ease;padding:8px 14px}
   .sticky.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
   .stk-btn{display:inline-block;width:auto;font-size:13px;padding:10px 22px;border-radius:12px;box-shadow:0 4px 0 -1px #0f7a37,0 10px 20px -12px rgba(22,163,74,.75)}
+  .vsl{max-width:340px;aspect-ratio:9/16;margin:6px auto 26px}
+  .vsl video{object-fit:cover;background:#000}
+  .vsl-som{position:absolute;inset:0;margin:auto;width:78%;height:max-content;padding:18px 14px;border:0;border-radius:18px;background:rgba(22,163,74,.93);color:#fff;font-family:"Montserrat",system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;box-shadow:0 12px 30px -10px rgba(0,0,0,.5);animation:vsPulse 1.6s ease-in-out infinite}
+  .vsl-som .vs-ico{font-size:34px;line-height:1}
+  .vsl-som .vs-t{font-weight:800;font-size:16px}
+  .vsl-som .vs-s{font-weight:900;font-size:19px;letter-spacing:.02em}
+  .vsl-som.off{display:none}
+  @keyframes vsPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
   @media(prefers-reduced-motion:reduce){.btn,.btn::after{animation:none}}
 </style>
 </head>
@@ -488,7 +496,8 @@
     <p class="lead"><b>30 missões passo a passo</b> para pintar, construir, experimentar, brincar e fazer em família, com coisas que você já tem em casa. Ele cumpre a missão do dia, cola a estrela no calendário e, no dia 30, ganha o certificado de Campeão. Sem você inventar nada.</p>
     <!-- ===== VSL: espaço reservado. Cole aqui o código do vídeo (iframe) no lugar da div "ph" ===== -->
     <div class="vsl" id="vsl">
-      <div class="ph"><span class="play"></span><span>Seu vídeo (VSL) entra aqui</span></div>
+      <video id="vslVideo" src="video/vsl.mp4" poster="video/vsl-capa.jpg" autoplay muted loop playsinline preload="auto"></video>
+      <button class="vsl-som" id="vslSom" type="button"><span class="vs-ico">🔊</span><span class="vs-t">Seu vídeo já começou</span><span class="vs-s">Toque para ouvir</span></button>
     </div>
 
     <a class="btn" href="#planos">VER OS PLANOS ↓</a>
@@ -734,6 +743,11 @@
 (function(){var k=document.getElementById('kit'),b=document.querySelector('.sticky');if(!k||!b)return;
 function f(){var r=k.getBoundingClientRect();b.classList.toggle('show',r.bottom<window.innerHeight*0.5);}
 window.addEventListener('scroll',f,{passive:true});window.addEventListener('resize',f);f();})();
+</script>
+<script>
+(function(){var v=document.getElementById('vslVideo'),b=document.getElementById('vslSom');if(!v||!b)return;
+b.addEventListener('click',function(){v.muted=false;v.loop=false;v.currentTime=0;v.controls=true;v.play();b.classList.add('off');});
+})();
 </script>
 </body>
 </html>
