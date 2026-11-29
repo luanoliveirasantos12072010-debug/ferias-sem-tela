@@ -472,6 +472,23 @@
   .vsl-som.off{display:none}
   @keyframes vsPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
   .bcard.bwide{grid-column:1/-1}
+  .up{position:fixed;inset:0;z-index:200;background:rgba(10,14,30,.62);display:flex;align-items:center;justify-content:center;padding:18px}
+  .up[hidden]{display:none}
+  body.up-open{overflow:hidden}
+  .up-card{position:relative;width:100%;max-width:420px;background:#fff;border-radius:24px;padding:26px 22px 20px;text-align:center;box-shadow:0 30px 60px -20px rgba(0,0,0,.5);border:3px solid #16a34a;animation:upPop .3s ease}
+  @keyframes upPop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+  .up-x{position:absolute;top:8px;right:12px;border:0;background:none;font-size:30px;line-height:1;color:#8a90a6;cursor:pointer}
+  .up-tag{display:inline-block;background:#fff2cc;color:#b45309;font-weight:800;font-size:12.5px;letter-spacing:.04em;padding:6px 12px;border-radius:99px}
+  .up-card h3{font-family:"Montserrat",system-ui,sans-serif;font-weight:900;font-size:25px;line-height:1.2;color:#0f1530;margin:12px 0 8px}
+  .up-card h3 span{color:#16a34a}
+  .up-sub{color:#3a4163;font-size:15.5px;margin:0 0 12px}
+  .up-list{list-style:none;padding:0;margin:0 0 14px;text-align:left;display:grid;gap:8px}
+  .up-list li{background:#f3fbf5;border-radius:12px;padding:10px 12px;font-size:15px;color:#0f1530}
+  .up-price{display:flex;align-items:baseline;justify-content:center;gap:12px;margin:4px 0 14px}
+  .up-price s{color:#8a90a6;font-size:18px}
+  .up-price b{font-family:"Montserrat",system-ui,sans-serif;font-weight:900;font-size:46px;color:#16a34a;line-height:1}
+  .up-yes{font-size:16px}
+  .up-no{display:block;margin-top:14px;color:#6b7280;font-size:13.5px;text-decoration:underline}
   @media(prefers-reduced-motion:reduce){.btn,.btn::after{animation:none}}
 </style>
 </head>
@@ -653,7 +670,7 @@
         </ul>
         <div class="price"><s>De R$ 27</s><div class="big"><small>R$</small>10</div><div class="once">Pagamento único</div></div>
         <!-- TROQUE PELO LINK DO CHECKOUT DA CAKTO (PLANO BÁSICO) -->
-        <a class="btn full alt" href="https://pay.cakto.com.br/fh4yiet_1390364">QUERO O PLANO BÁSICO</a>
+        <a class="btn full alt" id="btnBasico" href="https://pay.cakto.com.br/fh4yiet_1390364">QUERO O PLANO BÁSICO</a>
         <p class="small-note center">🔒 Pagamento seguro · Garantia de 7 dias</p>
       </div>
       <div class="plan pro">
@@ -763,6 +780,28 @@ window.addEventListener('scroll',f,{passive:true});window.addEventListener('resi
 (function(){var v=document.getElementById('vslVideo'),b=document.getElementById('vslSom');if(!v||!b)return;
 b.addEventListener('click',function(){v.muted=false;v.loop=false;v.currentTime=0;v.controls=true;v.play();b.classList.add('off');});
 })();
+</script>
+<div class="up" id="upsell" role="dialog" aria-modal="true" aria-labelledby="upT" hidden>
+  <div class="up-card">
+    <button class="up-x" type="button" data-upclose aria-label="Fechar">×</button>
+    <span class="up-tag">🎁 OFERTA ÚNICA, SÓ AGORA</span>
+    <h3 id="upT">Espera! Leve o <span>Plano Pro</span> por só R$ 15</h3>
+    <p class="up-sub">São só <b>R$ 5 a mais</b> que o Básico, e seu filho ganha muito mais:</p>
+    <ul class="up-list">
+      <li>🏆 <b>Certificado de Campeão</b> com o nome dele</li>
+      <li>🎁 <b>5 bônus exclusivos</b> para as férias inteiras</li>
+      <li>⭐ <b>+30 Missões Extras</b> para depois das férias</li>
+    </ul>
+    <div class="up-price"><s>R$ 27</s><b>R$ 15</b></div>
+    <a class="btn full up-yes" href="#CHECKOUT-PRO-15">SIM, QUERO O PRO POR R$ 15 →</a>
+    <a class="up-no" href="https://pay.cakto.com.br/fh4yiet_1390364">Não, obrigado. Quero só o Básico de R$ 10</a>
+  </div>
+</div>
+<script>
+(function(){var b=document.getElementById('btnBasico'),m=document.getElementById('upsell');if(!b||!m)return;
+b.addEventListener('click',function(e){e.preventDefault();m.hidden=false;document.body.classList.add('up-open');});
+m.addEventListener('click',function(e){if(e.target===m||e.target.closest('[data-upclose]')){m.hidden=true;document.body.classList.remove('up-open');}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){m.hidden=true;document.body.classList.remove('up-open');}});})();
 </script>
 </body>
 </html>
