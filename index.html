@@ -539,6 +539,27 @@
   .b-img{grid-row:1/span 4;display:block;width:92px;height:auto;margin:0;align-self:start}
   .pro-mock{display:block;width:100%;height:auto;margin:6px 0 10px}
   .seal-img{width:140px;height:auto;flex:0 0 auto}
+
+  /* bonus v2 */
+  .bonus2{background:linear-gradient(180deg,#fff7ea,#ffeede)}
+  .bx-g{display:grid;gap:14px;max-width:760px;margin:26px auto 0}
+  @media(min-width:760px){.bx-g{grid-template-columns:1fr 1fr}.bx-g .bx:last-child{grid-column:1/-1}}
+  .bx{display:grid;grid-template-columns:104px 1fr;gap:16px;align-items:start;background:#fff;border-radius:20px;padding:16px;border:2px solid color-mix(in srgb,var(--bc) 30%,#fff);box-shadow:0 14px 30px -20px color-mix(in srgb,var(--bc) 70%,#000);position:relative;overflow:hidden}
+  .bx:before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--bc)}
+  .bx img{width:104px;height:auto;display:block;border-radius:8px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.18))}
+  .bx-n{display:inline-block;font-weight:800;font-size:12px;letter-spacing:.08em;color:var(--bc);background:color-mix(in srgb,var(--bc) 12%,#fff);padding:4px 10px;border-radius:99px}
+  .bx h3{font-size:19px;line-height:1.2;margin:8px 0 4px;color:#0a1630}
+  .bx p{font-size:14.5px;line-height:1.45;color:#3b4560;margin:0}
+  .bx .bx-i{margin-top:8px;font-size:13.5px;font-weight:700;color:#0a1630}
+  .bx-v{margin-top:10px;display:flex;align-items:center;gap:8px;font-size:14px}
+  .bx-v s{color:#9aa3b5;font-weight:700}
+  .bx-v b{background:#16a34a;color:#fff;padding:4px 10px;border-radius:8px;font-size:13px}
+  .bx-tot{display:flex;align-items:center;justify-content:center;gap:18px;margin:28px auto 18px;background:#0f1a2e;color:#fff;border-radius:20px;padding:16px 22px;max-width:420px}
+  .bx-tot div{display:flex;flex-direction:column;align-items:center}
+  .bx-tot small{font-size:12.5px;color:#cbd5e1;font-weight:600}
+  .bx-tot s{font-size:26px;font-weight:800;color:#94a3b8}
+  .bx-tot b{font-family:"Poppins",sans-serif;font-size:34px;font-weight:900;color:#4ade80;line-height:1.1}
+  .bx-arr{font-size:26px;color:#fbbf24}
 </style>
 <!-- Meta Pixel Code -->
 <script>
@@ -671,19 +692,69 @@ src="https://www.facebook.com/tr?id=2591578537989190&ev=PageView&noscript=1"
 
 
 <!-- BÔNUS -->
-<section class="bonus">
+<section class="bonus2">
   <div class="wrap center">
-    <span class="tag" style="color:var(--sun)">Exclusivo do Plano Pro</span>
-    <h2 class="sec-title">No Plano Pro você ainda leva 5 bônus</h2>
-    <p class="sec-sub">Para as férias renderem até o último dia.</p>
-    <div class="bgrid" style="text-align:left">
-      <div class="bcard"><img class="b-img" src="img/bonus1.webp?v=2" alt="Bônus 1: 50 Desenhos Passo a Passo" width="300" height="404" loading="lazy"><div class="bn">BÔNUS 1</div><h3>50 Desenhos Passo a Passo</h3><p>Bichos, dinossauros, carros e muito mais, em poucos traços.</p><div class="val"><s>R$ 27</s><span>GRÁTIS</span></div></div>
-      <div class="bcard"><img class="b-img" src="img/bonus2.webp?v=2" alt="Bônus 2: Kit Dia de Chuva" width="300" height="404" loading="lazy"><div class="bn">BÔNUS 2</div><h3>Kit Dia de Chuva</h3><p>20 brincadeiras para fazer dentro de casa quando não dá para sair.</p><div class="val"><s>R$ 19</s><span>GRÁTIS</span></div></div>
-      <div class="bcard"><img class="b-img" src="img/bonus3.webp?v=2" alt="Bônus 3: Pacto da Tela" width="300" height="404" loading="lazy"><div class="bn">BÔNUS 3</div><h3>Pacto da Tela</h3><p>Um acordo de uso do celular para a família assinar junto. Fim da briga.</p><div class="val"><s>R$ 17</s><span>GRÁTIS</span></div></div>
-      <div class="bcard"><img class="b-img" src="img/bonus4.webp?v=2" alt="Bônus 4: Atividades com os Avós" width="300" height="404" loading="lazy"><div class="bn">BÔNUS 4</div><h3>Atividades com os Avós</h3><p>Desafios especiais para os avós participarem, até sentados.</p><div class="val"><s>R$ 17</s><span>GRÁTIS</span></div></div>
-      <div class="bcard bwide"><img class="b-img" src="img/bonus5.webp?v=2" alt="Bônus 5: +30 Atividades Extras" width="300" height="404" loading="lazy"><div class="bn">BÔNUS 5</div><h3>+30 Atividades Extras</h3><p>Mais um mês de desafios para continuar longe da tela depois das férias.</p><div class="val"><s>R$ 27</s><span>GRÁTIS</span></div></div>
+    <span class="tag">🎁 Presentes do Plano Pro</span>
+    <h2 class="sec-title">Escolhendo o Plano Pro, você ainda ganha <span class="hl">5 bônus</span></h2>
+    <p class="sec-sub">Pra cada situação das férias ter uma solução pronta.</p>
+    <div class="bx-g" style="text-align:left">
+      <article class="bx" style="--bc:#f97316">
+        <img src="img/bonus1.webp?v=2" alt="Bônus 1: 50 Desenhos Passo a Passo" width="300" height="404" loading="lazy">
+        <div class="bx-t">
+          <span class="bx-n">🎁 BÔNUS 1</span>
+          <h3>50 Desenhos Passo a Passo</h3>
+          <p>Ele aprende a desenhar bichos, dinossauros e carros em poucos traços, seguindo o passo a passo.</p>
+          <p class="bx-i">👉 Pra criança que vive pedindo “mãe, desenha pra mim?”</p>
+          <div class="bx-v"><s>R$ 27</s><b>GRÁTIS no Pro</b></div>
+        </div>
+      </article>
+      <article class="bx" style="--bc:#0ea5e9">
+        <img src="img/bonus2.webp?v=2" alt="Bônus 2: Kit Dia de Chuva" width="300" height="404" loading="lazy">
+        <div class="bx-t">
+          <span class="bx-n">🎁 BÔNUS 2</span>
+          <h3>Kit Dia de Chuva</h3>
+          <p>20 brincadeiras pra fazer dentro de casa quando chove ou não dá pra sair.</p>
+          <p class="bx-i">👉 Pros dias de chuva ou de calor forte</p>
+          <div class="bx-v"><s>R$ 19</s><b>GRÁTIS no Pro</b></div>
+        </div>
+      </article>
+      <article class="bx" style="--bc:#7c3aed">
+        <img src="img/bonus3.webp?v=2" alt="Bônus 3: Pacto da Tela" width="300" height="404" loading="lazy">
+        <div class="bx-t">
+          <span class="bx-n">🎁 BÔNUS 3</span>
+          <h3>Pacto da Tela</h3>
+          <p>Um combinado de uso do celular pra família ler e assinar junto, e colar na geladeira.</p>
+          <p class="bx-i">👉 Pra acabar com a briga na hora de desligar</p>
+          <div class="bx-v"><s>R$ 17</s><b>GRÁTIS no Pro</b></div>
+        </div>
+      </article>
+      <article class="bx" style="--bc:#db2777">
+        <img src="img/bonus4.webp?v=2" alt="Bônus 4: Atividades com os Avós" width="300" height="404" loading="lazy">
+        <div class="bx-t">
+          <span class="bx-n">🎁 BÔNUS 4</span>
+          <h3>Atividades com os Avós</h3>
+          <p>Atividades pensadas pros avós participarem junto, até sentados.</p>
+          <p class="bx-i">👉 Pro dia em que ele fica na casa da vó</p>
+          <div class="bx-v"><s>R$ 17</s><b>GRÁTIS no Pro</b></div>
+        </div>
+      </article>
+      <article class="bx" style="--bc:#16a34a">
+        <img src="img/bonus5.webp?v=2" alt="Bônus 5: +30 Atividades Extras" width="300" height="404" loading="lazy">
+        <div class="bx-t">
+          <span class="bx-n">🎁 BÔNUS 5</span>
+          <h3>+30 Atividades Extras</h3>
+          <p>Mais um mês de atividades pra continuar longe da tela depois que as férias acabarem.</p>
+          <p class="bx-i">👉 Pra voltar às aulas sem voltar pro celular</p>
+          <div class="bx-v"><s>R$ 27</s><b>GRÁTIS no Pro</b></div>
+        </div>
+      </article>
     </div>
-    <p class="btotal">Valor total dos bônus: <b>R$ 107</b> — hoje sai de graça no Plano Pro.</p>
+    <div class="bx-tot">
+      <div><small>Valor dos 5 bônus</small><s>R$ 107</s></div>
+      <span class="bx-arr">→</span>
+      <div><small>No Plano Pro</small><b>R$ 0</b></div>
+    </div>
+    <a class="btn" href="#planos">QUERO O PLANO PRO COM OS BÔNUS →</a>
   </div>
 </section>
 
