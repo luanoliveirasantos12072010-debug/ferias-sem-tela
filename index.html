@@ -844,27 +844,6 @@ v.addEventListener('timeupdate',function(){if(!ativo||!v.duration)return;
 v.addEventListener('ended',function(){bar.style.width='100%';if(!marcas.VSL_final){marcas.VSL_final=1;ev('VSL_final');}});
 })();
 </script>
-<div class="up" id="upsell" role="dialog" aria-modal="true" aria-labelledby="upT" hidden>
-  <div class="up-card">
-    <button class="up-x" type="button" data-upclose aria-label="Fechar">×</button>
-    <span class="up-tag">✋ ESPERA! OFERTA SÓ AGORA</span>
-    <div class="up-five"><small>Por só</small><b>+R$ 5</b><small>a mais</small></div>
-    <h3 id="upT">você leva o <span>Plano Pro completo</span></h3>
-    <div class="up-cmp"><div><small>Básico</small><b>R$ 10</b></div><i>→</i><div class="on"><small>Pro</small><b>R$ 15</b></div></div>
-    <ul class="up-list">
-      <li>🏆 <b>Certificado de Campeão</b> com o nome do seu filho</li>
-      <li>🎁 <b>5 bônus exclusivos</b> para as férias inteiras</li>
-    </ul>
-    <a class="btn full up-yes" href="https://pay.cakto.com.br/cm5azqt">SIM, QUERO O PRO POR R$ 15 →</a>
-    <a class="up-no" href="https://pay.cakto.com.br/fh4yiet_1390364">Não, obrigado. Quero só o Básico de R$ 10</a>
-  </div>
-</div>
-<script>
-(function(){var m=document.getElementById('upsell');if(!m)return;
-document.querySelectorAll('#btnBasico,.js-basico').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();m.hidden=false;document.body.classList.add('up-open');});});
-m.addEventListener('click',function(e){if(e.target===m||e.target.closest('[data-upclose]')){m.hidden=true;document.body.classList.remove('up-open');}});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){m.hidden=true;document.body.classList.remove('up-open');}});})();
-</script>
 <div class="up" id="indeciso" role="dialog" aria-modal="true" aria-labelledby="inT" hidden>
   <div class="up-card">
     <button class="up-x" type="button" data-inclose aria-label="Fechar">×</button>
@@ -907,7 +886,7 @@ window.addEventListener('scroll',function(){var y=window.scrollY,d=y>lastY?1:(y<
   function t(n,d){try{if(window.fbq)fbq('track',n,d||{});}catch(e){}}
   var precos={'fh4yiet_1390364':['Plano Básico',10],'4c93c7y_1390380':['Plano Pro',27],'cm5azqt':['Plano Pro (oferta R$ 15)',15]};
   document.addEventListener('click',function(e){
-    if(e.target.closest('#btnBasico,.js-basico')){t('AddToCart',{content_name:'Plano Básico',value:10,currency:'BRL'});return;}
+    if(e.target.closest('#btnBasico,.js-basico')){t('AddToCart',{content_name:'Plano Básico',value:10,currency:'BRL'});}
     var a=e.target.closest('a[href*="pay.cakto.com.br"]');
     if(a){var k=Object.keys(precos).filter(function(x){return a.href.indexOf(x)>-1})[0];var p=precos[k]||['Férias Sem Tela',0];
       t('InitiateCheckout',{content_name:p[0],value:p[1],currency:'BRL'});return;}
