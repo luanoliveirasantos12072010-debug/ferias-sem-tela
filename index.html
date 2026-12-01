@@ -512,13 +512,33 @@
   .h-strip img{width:100%;height:auto!important;aspect-ratio:1/1;object-fit:cover;border-radius:14px;border:3px solid #fff;box-shadow:0 10px 22px -14px rgba(15,36,68,.6)}
   .h-price{display:flex;flex-direction:column;align-items:center;gap:0;margin:0 auto 14px}
   .h-price span{font-weight:700;font-size:17px;color:#2b3550}
-  .h-price b{font-family:"Poppins",system-ui,sans-serif;font-size:56px;line-height:1;font-weight:900;color:#e5391f}
+  .h-price b{font-family:"Poppins",system-ui,sans-serif;font-size:56px;line-height:1;font-weight:900;color:#15803d}
   .h-price small{font-size:13px;font-weight:600;color:#5a6480;margin-top:4px}
   .h-vt{font-weight:800;color:#0a1630;margin:30px 0 10px;font-size:17px}
   .hero{padding-top:24px}
   .hero .badge2{margin-bottom:14px;font-size:12px;letter-spacing:.03em}
   .hero p.lead{font-size:18px;margin-bottom:16px;padding:12px 18px}
   @media(max-width:600px){.hero p.lead{font-size:16px;line-height:1.45}.h-price b{font-size:50px}.hero h1{font-size:clamp(30px,8.6vw,40px);margin-bottom:12px}.hero{padding-top:16px}}
+
+  /* v3 */
+  .h-mock{display:block;width:100%;max-width:520px;height:auto;margin:0 auto 6px}
+  .ms-t{font-weight:800;color:#0a1630;font-size:19px;margin:26px 0 12px}
+  .ms-g{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:720px;margin:0 auto;text-align:left}
+  @media(min-width:700px){.ms-g{grid-template-columns:repeat(4,1fr)}}
+  .ms-c{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 10px 24px -16px rgba(15,36,68,.5);display:flex;flex-direction:column}
+  .ms-c img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;display:block}
+  .ms-c div{padding:9px 11px 11px;display:flex;flex-direction:column;gap:2px}
+  .ms-c small{font-size:11px;color:#6b7280;font-weight:700}
+  .ms-c b{font-size:14px;line-height:1.2;color:#0a1630}
+  .ms-c i{font-style:normal;font-size:11.5px;color:#5a6480}
+  .ms-more{align-items:center;justify-content:center;background:linear-gradient(150deg,#22c55e,#15803d);color:#fff;min-height:160px}
+  .ms-more b{font-family:"Poppins",sans-serif;font-size:44px;color:#fff;line-height:1}
+  .ms-more span{font-weight:800}
+  .ms-n{max-width:600px;margin:14px auto 0;color:#2b3550}
+  .bcard{display:grid;grid-template-columns:92px 1fr;column-gap:14px;align-content:start}
+  .b-img{grid-row:1/span 4;display:block;width:92px;height:auto;margin:0;align-self:start}
+  .pro-mock{display:block;width:100%;height:auto;margin:6px 0 10px}
+  .seal-img{width:140px;height:auto;flex:0 0 auto}
 </style>
 <!-- Meta Pixel Code -->
 <script>
@@ -562,24 +582,13 @@ src="https://www.facebook.com/tr?id=2591578537989190&ev=PageView&noscript=1"
     <span class="badge2">📵 CHEGA DE BRIGA PELO CELULAR</span>
     <h1>Seu filho <span class="hl">não larga o celular</span> nessas férias?</h1>
     <p class="lead">Receba <b>30 missões prontas, uma por dia</b>, pra ele pintar, construir e brincar <b>longe da tela</b>, com coisas que você já tem em casa.</p>
-    <div class="h-strip" aria-hidden="true">
-      <img src="img/pratica-1.jpg" alt="" width="480" height="600">
-      <img src="img/pratica-2.jpg" alt="" width="480" height="600">
-      <img src="img/pratica-7.jpg" alt="" width="480" height="600">
-    </div>
+    <img class="h-mock" src="img/mock-hero.webp" alt="As 30 missões do Férias Sem Tela no celular: lista de missões, missão do dia e passo a passo" width="1000" height="818" fetchpriority="high">
     <div class="h-price"><span>Tudo isso por apenas</span><b>R$10</b><small>pagamento único · chega na hora no e-mail</small></div>
     <a class="btn js-basico" href="https://pay.cakto.com.br/fh4yiet_1390364">QUERO AS 30 MISSÕES →</a>
 
-    <p class="h-vt">▶ Veja em 1 minuto como funciona</p>
-    <div class="vsl" id="vsl">
-      <video id="vslVideo" src="video/vsl.mp4" poster="video/vsl-capa.jpg" autoplay muted loop playsinline preload="metadata"></video>
-      <div class="vsl-bar" id="vslBar"><i></i></div>
-      <button class="vsl-pp" id="vslPP" type="button" aria-label="Pausar ou continuar o vídeo" hidden></button>
-      <button class="vsl-som" id="vslSom" type="button"><span class="vs-ico">🔊</span><span class="vs-t">Seu vídeo já começou</span><span class="vs-s">Toque para ouvir</span></button>
-    </div>
     <div class="chips">
       <span class="chip">📩 Chega na hora no e-mail</span>
-      <span class="chip">🖨️ É só imprimir</span>
+      <span class="chip">📱 Abre no celular</span>
       <span class="chip">🧒 Níveis por idade</span>
       <span class="chip">🛡️ Garantia de 7 dias</span>
     </div>
@@ -594,6 +603,10 @@ src="https://www.facebook.com/tr?id=2591578537989190&ev=PageView&noscript=1"
     <span class="tag">O que vem dentro</span>
     <h2 class="sec-title t-missoes">30 missões para<br>pintar, construir,<br>experimentar e<br>brincar em família</h2>
     <p class="sec-sub">As missões se alternam para ele nunca enjoar. Cada uma tem dois níveis: 4 a 6 anos e 7 a 10 anos — serve até para irmãos de idades diferentes.</p>
+
+    <p class="ms-t">Algumas das 30 missões que ele vai fazer:</p>
+    <div class="ms-g"><div class="ms-c"><img src="img/m/07.webp" alt="Robô de papelão" width="320" height="320" loading="lazy"><div><small>Missão 7</small><b>Robô de papelão</b><i>📦 Construir · 45 min</i></div></div><div class="ms-c"><img src="img/m/08.webp" alt="Casinha de papelão" width="320" height="320" loading="lazy"><div><small>Missão 8</small><b>Casinha de papelão</b><i>📦 Construir · 60 min</i></div></div><div class="ms-c"><img src="img/m/01.webp" alt="Autorretrato maluco" width="320" height="320" loading="lazy"><div><small>Missão 1</small><b>Autorretrato maluco</b><i>🎨 Pintar · 30 min</i></div></div><div class="ms-c"><img src="img/m/06.webp" alt="Pintura soprada com canudo" width="320" height="320" loading="lazy"><div><small>Missão 6</small><b>Pintura soprada com canudo</b><i>🎨 Pintar · 20 min</i></div></div><div class="ms-c"><img src="img/m/21.webp" alt="Caça ao tesouro" width="320" height="320" loading="lazy"><div><small>Missão 21</small><b>Caça ao tesouro</b><i>🏃 Movimento · 40 min</i></div></div><div class="ms-c"><img src="img/m/16.webp" alt="Leite mágico" width="320" height="320" loading="lazy"><div><small>Missão 16</small><b>Leite mágico</b><i>🧪 Experimentar · 15 min</i></div></div><div class="ms-c"><img src="img/m/19.webp" alt="Circuito de obstáculos" width="320" height="320" loading="lazy"><div><small>Missão 19</small><b>Circuito de obstáculos</b><i>🏃 Movimento · 30 min</i></div></div><div class="ms-c"><img src="img/m/25.webp" alt="Chef por um dia" width="320" height="320" loading="lazy"><div><small>Missão 25</small><b>Chef por um dia</b><i>👨‍👩‍👧 Em família · 40 min</i></div></div><div class="ms-c"><img src="img/m/26.webp" alt="Teatro de sombras" width="320" height="320" loading="lazy"><div><small>Missão 26</small><b>Teatro de sombras</b><i>👨‍👩‍👧 Em família · 45 min</i></div></div><div class="ms-c"><img src="img/m/12.webp" alt="Fantoche de meia" width="320" height="320" loading="lazy"><div><small>Missão 12</small><b>Fantoche de meia</b><i>📦 Construir · 30 min</i></div></div><div class="ms-c"><img src="img/m/04.webp" alt="Pedras-bichinho" width="320" height="320" loading="lazy"><div><small>Missão 4</small><b>Pedras-bichinho</b><i>🎨 Pintar · 40 min</i></div></div><div class="ms-c"><img src="img/m/23.webp" alt="Boliche de garrafa PET" width="320" height="320" loading="lazy"><div><small>Missão 23</small><b>Boliche de garrafa PET</b><i>🏃 Movimento · 30 min</i></div></div><div class="ms-c ms-more"><b>+18</b><span>missões</span></div></div>
+    <p class="ms-n">Cada missão já vem com <b>o tempo, os materiais de casa e o passo a passo com fotos</b>. É só abrir no celular e começar.</p>
     <span class="tag" style="margin-top:30px">📷 Veja como funciona na prática</span>
     <h3 class="car-t">Crianças e pais usando o Férias Sem Tela:</h3>
     <div class="car" id="car" aria-label="Fotos do Férias Sem Tela na prática">
@@ -655,37 +668,7 @@ src="https://www.facebook.com/tr?id=2591578537989190&ev=PageView&noscript=1"
   </div>
 </section>
 
-<!-- DOR -->
-<section class="pain">
-  <div class="wrap">
-    <div class="center">
-      <span class="tag">Essa cena parece familiar?</span>
-      <h2 class="sec-title">As férias mal começaram e o celular já virou o melhor amigo dele</h2>
-    </div>
-    <div class="pain-grid">
-      <div class="pain-item"><span class="x">✕</span>Ele acorda e a primeira coisa que pede é o celular.</div>
-      <div class="pain-item"><span class="x">✕</span>Você tenta propor uma brincadeira, mas em 10 minutos ele volta para a tela.</div>
-      <div class="pain-item"><span class="x">✕</span>Tirar o celular vira choro, birra e briga.</div>
-      <div class="pain-item"><span class="x">✕</span>Você precisa trabalhar ou cuidar da casa e não tem tempo de inventar atividade.</div>
-      <div class="pain-item"><span class="x">✕</span>Bate a culpa de dar o tablet só para ter um pouco de paz.</div>
-      <div class="pain-item"><span class="x">✕</span>"Mãe, tô sem nada pra fazer…" — dez vezes por dia.</div>
-    </div>
-    <p class="pain-close"><b>O problema não é o seu filho.</b> É que a tela é mais fácil do que qualquer outra coisa que ele tenha à mão.</p>
-    <div class="alt-box">
-      <div>
-        <span class="tag">A alternativa</span>
-        <h2 class="sec-title">E se a missão do dia fosse mais legal que o celular?</h2>
-        <p>O Férias Sem Tela transforma as férias em um jogo: todo dia tem um desafio novo, uma estrela para colar no calendário e uma recompensa no final. Criança adora cumprir missão — e quer ver o calendário completo.</p>
-      </div>
-      <div class="timeline">
-        <div class="tl"><b>Manhã</b>Ele abre o envelope e descobre a missão do dia.</div>
-        <div class="tl"><b>Tarde</b>Mão na massa: desenhar, construir, experimentar ou brincar.</div>
-        <div class="tl"><b>Noite</b>Cola a estrela no calendário e mostra o que fez. Orgulho total.</div>
-        <div class="tl"><b>Dia 30</b>Certificado de Campeão das Férias. 🏆</div>
-      </div>
-    </div>
-  </div>
-</section>
+
 
 <!-- BÔNUS -->
 <section class="bonus">
@@ -694,11 +677,11 @@ src="https://www.facebook.com/tr?id=2591578537989190&ev=PageView&noscript=1"
     <h2 class="sec-title">No Plano Pro você ainda leva 5 bônus</h2>
     <p class="sec-sub">Para as férias renderem até o último dia.</p>
     <div class="bgrid" style="text-align:left">
-      <div class="bcard"><div class="bn">BÔNUS 1</div><h3>50 Desenhos Passo a Passo</h3><p>Bichos, dinossauros, carros e muito mais, em poucos traços.</p><div class="val"><s>R$ 27</s><span>GRÁTIS</span></div></div>
-      <div class="bcard"><div class="bn">BÔNUS 2</div><h3>Kit Dia de Chuva</h3><p>20 brincadeiras para fazer dentro de casa quando não dá para sair.</p><div class="val"><s>R$ 19</s><span>GRÁTIS</span></div></div>
-      <div class="bcard"><div class="bn">BÔNUS 3</div><h3>Pacto da Tela</h3><p>Um acordo de uso do celular para a família assinar junto. Fim da briga.</p><div class="val"><s>R$ 17</s><span>GRÁTIS</span></div></div>
-      <div class="bcard"><div class="bn">BÔNUS 4</div><h3>Missões com os Avós</h3><p>Desafios especiais para os avós participarem, até sentados.</p><div class="val"><s>R$ 17</s><span>GRÁTIS</span></div></div>
-      <div class="bcard bwide"><div class="bn">BÔNUS 5</div><h3>+30 Missões Extras</h3><p>Mais um mês de desafios para continuar longe da tela depois das férias.</p><div class="val"><s>R$ 27</s><span>GRÁTIS</span></div></div>
+      <div class="bcard"><img class="b-img" src="img/bonus1.webp" alt="Bônus 1: 50 Desenhos Passo a Passo" width="300" height="404" loading="lazy"><div class="bn">BÔNUS 1</div><h3>50 Desenhos Passo a Passo</h3><p>Bichos, dinossauros, carros e muito mais, em poucos traços.</p><div class="val"><s>R$ 27</s><span>GRÁTIS</span></div></div>
+      <div class="bcard"><img class="b-img" src="img/bonus2.webp" alt="Bônus 2: Kit Dia de Chuva" width="300" height="404" loading="lazy"><div class="bn">BÔNUS 2</div><h3>Kit Dia de Chuva</h3><p>20 brincadeiras para fazer dentro de casa quando não dá para sair.</p><div class="val"><s>R$ 19</s><span>GRÁTIS</span></div></div>
+      <div class="bcard"><img class="b-img" src="img/bonus3.webp" alt="Bônus 3: Pacto da Tela" width="300" height="404" loading="lazy"><div class="bn">BÔNUS 3</div><h3>Pacto da Tela</h3><p>Um acordo de uso do celular para a família assinar junto. Fim da briga.</p><div class="val"><s>R$ 17</s><span>GRÁTIS</span></div></div>
+      <div class="bcard"><img class="b-img" src="img/bonus4.webp" alt="Bônus 4: Missões com os Avós" width="300" height="404" loading="lazy"><div class="bn">BÔNUS 4</div><h3>Missões com os Avós</h3><p>Desafios especiais para os avós participarem, até sentados.</p><div class="val"><s>R$ 17</s><span>GRÁTIS</span></div></div>
+      <div class="bcard bwide"><img class="b-img" src="img/bonus5.webp" alt="Bônus 5: +30 Missões Extras" width="300" height="404" loading="lazy"><div class="bn">BÔNUS 5</div><h3>+30 Missões Extras</h3><p>Mais um mês de desafios para continuar longe da tela depois das férias.</p><div class="val"><s>R$ 27</s><span>GRÁTIS</span></div></div>
     </div>
     <p class="btotal">Valor total dos bônus: <b>R$ 107</b> — hoje sai de graça no Plano Pro.</p>
   </div>
@@ -732,6 +715,7 @@ src="https://www.facebook.com/tr?id=2591578537989190&ev=PageView&noscript=1"
         <span class="ribbon">⭐ RECOMENDADO · MELHOR CUSTO-BENEFÍCIO</span>
         <div class="pro-head"><h3>Plano Pro</h3><span class="pro-save">Economize R$ 70</span></div>
         <p class="pdesc">O kit completo para as férias inteiras</p>
+        <img class="pro-mock" src="img/mock-pro.webp" alt="Plano Pro: 30 missões, calendário, certificado e os 5 bônus" width="900" height="859" loading="lazy">
         <div class="pro-grp">O que vem no kit</div>
         <ul class="pro-list">
           <li>30 missões em 2 níveis de idade</li>
@@ -761,10 +745,10 @@ src="https://www.facebook.com/tr?id=2591578537989190&ev=PageView&noscript=1"
 <section>
   <div class="wrap">
     <div class="guar">
-      <div class="seal"><div><b>7</b>DIAS</div></div>
+      <img class="seal-img" src="img/garantia.webp" alt="Garantia de 7 dias" width="300" height="300" loading="lazy">
       <div>
         <h3>Teste sem risco por 7 dias</h3>
-        <p>Imprima, faça as primeiras missões com seu filho e veja a reação dele. Se em 7 dias você achar que não valeu a pena, é só pedir o reembolso e devolvemos 100% do valor.</p>
+        <p>Abra, faça as primeiras missões com seu filho e veja a reação dele. Se em 7 dias você achar que não valeu a pena, é só pedir o reembolso e devolvemos 100% do valor.</p>
       </div>
     </div>
   </div>
@@ -796,7 +780,7 @@ src="https://www.facebook.com/tr?id=2591578537989190&ev=PageView&noscript=1"
 </section>
 
 <div class="closing-strip">
-  <p class="cs-t">Dinâmicas para trocar a tela por diversão de verdade, todos os dias das férias.</p>
+  <p class="cs-t">Missões para trocar a tela por diversão de verdade, todos os dias das férias.</p>
   <p class="cs-p">Comece hoje!</p>
 </div>
 
@@ -806,9 +790,6 @@ src="https://www.facebook.com/tr?id=2591578537989190&ev=PageView&noscript=1"
   <p class="disc">🛡️ Compra 100% segura · Garantia de 7 dias: se não gostar, devolvemos todo o seu dinheiro, sem perguntas. Você recebe o acesso na hora, direto no seu e-mail, com tudo pronto para começar.</p>
 </footer>
 
-<div class="sticky">
-  <a class="stk-btn" href="#planos">🎒 QUERO MEU KIT DE FÉRIAS</a>
-</div>
 
 
 <script>
