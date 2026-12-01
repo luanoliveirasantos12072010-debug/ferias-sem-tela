@@ -506,6 +506,19 @@
   .up-cmp i{font-style:normal;font-size:24px;color:#16a34a;font-weight:900}
   .up-no{display:block;margin-top:14px;color:#6b7280;font-size:13.5px;text-decoration:underline}
   @media(prefers-reduced-motion:reduce){.btn,.btn::after{animation:none}}
+
+  /* HERO v2 */
+  .h-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:460px;margin:0 auto 16px}
+  .h-strip img{width:100%;height:auto!important;aspect-ratio:1/1;object-fit:cover;border-radius:14px;border:3px solid #fff;box-shadow:0 10px 22px -14px rgba(15,36,68,.6)}
+  .h-price{display:flex;flex-direction:column;align-items:center;gap:0;margin:0 auto 14px}
+  .h-price span{font-weight:700;font-size:17px;color:#2b3550}
+  .h-price b{font-family:"Poppins",system-ui,sans-serif;font-size:56px;line-height:1;font-weight:900;color:#e5391f}
+  .h-price small{font-size:13px;font-weight:600;color:#5a6480;margin-top:4px}
+  .h-vt{font-weight:800;color:#0a1630;margin:30px 0 10px;font-size:17px}
+  .hero{padding-top:24px}
+  .hero .badge2{margin-bottom:14px;font-size:12px;letter-spacing:.03em}
+  .hero p.lead{font-size:18px;margin-bottom:16px;padding:12px 18px}
+  @media(max-width:600px){.hero p.lead{font-size:16px;line-height:1.45}.h-price b{font-size:50px}.hero h1{font-size:clamp(30px,8.6vw,40px);margin-bottom:12px}.hero{padding-top:16px}}
 </style>
 <!-- Meta Pixel Code -->
 <script>
@@ -528,7 +541,7 @@ src="https://www.facebook.com/tr?id=2591578537989190&ev=PageView&noscript=1"
 </head>
 <body>
 
-<div class="topbar">⚡ Acesso imediato por e-mail · 100% digital · Garantia de 7 dias</div>
+<div class="topbar">🔥 Promoção de férias: <b>30 missões por apenas R$10</b> · acesso na hora</div>
 
 <!-- HERO -->
 <header class="hero">
@@ -546,17 +559,24 @@ src="https://www.facebook.com/tr?id=2591578537989190&ev=PageView&noscript=1"
     <use href="#sun" x="1170" y="420"/><use href="#star" x="1340" y="480"/>
   </svg>
   <div class="wrap hero-c">
-    <span class="badge2">★ OFERTA DE LANÇAMENTO</span>
-    <h1>Faça seu filho <span class="hl">largar a tela</span> e viver dinâmicas incríveis <span class="hl">nestas férias</span></h1>
-    <!-- ===== VSL: espaço reservado. Cole aqui o código do vídeo (iframe) no lugar da div "ph" ===== -->
+    <span class="badge2">📵 CHEGA DE BRIGA PELO CELULAR</span>
+    <h1>Seu filho <span class="hl">não larga o celular</span> nessas férias?</h1>
+    <p class="lead">Receba <b>30 missões prontas, uma por dia</b>, pra ele pintar, construir e brincar <b>longe da tela</b>, com coisas que você já tem em casa.</p>
+    <div class="h-strip" aria-hidden="true">
+      <img src="img/pratica-1.jpg" alt="" width="480" height="600">
+      <img src="img/pratica-2.jpg" alt="" width="480" height="600">
+      <img src="img/pratica-7.jpg" alt="" width="480" height="600">
+    </div>
+    <div class="h-price"><span>Tudo isso por apenas</span><b>R$10</b><small>pagamento único · chega na hora no e-mail</small></div>
+    <a class="btn js-basico" href="https://pay.cakto.com.br/fh4yiet_1390364">QUERO AS 30 MISSÕES →</a>
+
+    <p class="h-vt">▶ Veja em 40 segundos como funciona</p>
     <div class="vsl" id="vsl">
-      <video id="vslVideo" src="video/vsl.mp4" poster="video/vsl-capa.jpg" autoplay muted loop playsinline preload="auto"></video>
+      <video id="vslVideo" src="video/vsl.mp4" poster="video/vsl-capa.jpg" autoplay muted loop playsinline preload="metadata"></video>
       <div class="vsl-bar" id="vslBar"><i></i></div>
       <button class="vsl-pp" id="vslPP" type="button" aria-label="Pausar ou continuar o vídeo" hidden></button>
       <button class="vsl-som" id="vslSom" type="button"><span class="vs-ico">🔊</span><span class="vs-t">Seu vídeo já começou</span><span class="vs-s">Toque para ouvir</span></button>
     </div>
-
-    <a class="btn" href="#planos">VER OS PLANOS ↓</a>
     <div class="chips">
       <span class="chip">📩 Chega na hora no e-mail</span>
       <span class="chip">🖨️ É só imprimir</span>
@@ -595,7 +615,7 @@ src="https://www.facebook.com/tr?id=2591578537989190&ev=PageView&noscript=1"
       <div class="how-c"><span class="how-i">⭐</span><h4>3. Ganhe a estrela</h4><p>Missão cumprida vira estrela no calendário. No dia 30, certificado de Campeão.</p></div>
     </div>
     <p class="how-n">Escolha pela idade e pelo tempo: cada missão mostra isso logo no topo da página.</p>
-    <div class="car car2" id="car2" aria-label="Telas do aplicativo no Plano Pro">
+    <div class="car car2" id="car2" aria-label="Telas do Plano Pro">
       <div class="car-track" id="carTrack2">
         <figure class="cr-it"><img src="img/app-pro-1.jpg" alt="Tela inicial do app: a missão de cada dia" width="660" height="825" draggable="false"></figure>
         <figure class="cr-it"><img src="img/app-pro-2.jpg" alt="Missão aberta no app com passo a passo e fotos" width="660" height="825" draggable="false"></figure>
@@ -841,8 +861,8 @@ v.addEventListener('ended',function(){bar.style.width='100%';if(!marcas.VSL_fina
   </div>
 </div>
 <script>
-(function(){var b=document.getElementById('btnBasico'),m=document.getElementById('upsell');if(!b||!m)return;
-b.addEventListener('click',function(e){e.preventDefault();m.hidden=false;document.body.classList.add('up-open');});
+(function(){var m=document.getElementById('upsell');if(!m)return;
+document.querySelectorAll('#btnBasico,.js-basico').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();m.hidden=false;document.body.classList.add('up-open');});});
 m.addEventListener('click',function(e){if(e.target===m||e.target.closest('[data-upclose]')){m.hidden=true;document.body.classList.remove('up-open');}});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){m.hidden=true;document.body.classList.remove('up-open');}});})();
 </script>
@@ -888,7 +908,7 @@ window.addEventListener('scroll',function(){var y=window.scrollY,d=y>lastY?1:(y<
   function t(n,d){try{if(window.fbq)fbq('track',n,d||{});}catch(e){}}
   var precos={'fh4yiet_1390364':['Plano Básico',10],'4c93c7y_1390380':['Plano Pro',27],'cm5azqt':['Plano Pro (oferta R$ 15)',15]};
   document.addEventListener('click',function(e){
-    if(e.target.closest('#btnBasico')){t('AddToCart',{content_name:'Plano Básico',value:10,currency:'BRL'});return;}
+    if(e.target.closest('#btnBasico,.js-basico')){t('AddToCart',{content_name:'Plano Básico',value:10,currency:'BRL'});return;}
     var a=e.target.closest('a[href*="pay.cakto.com.br"]');
     if(a){var k=Object.keys(precos).filter(function(x){return a.href.indexOf(x)>-1})[0];var p=precos[k]||['Férias Sem Tela',0];
       t('InitiateCheckout',{content_name:p[0],value:p[1],currency:'BRL'});return;}
